@@ -1,0 +1,40 @@
+{
+  "family_id": "maintenance_escalation",
+  "title": "Maintenance Escalation",
+  "instance_name": "maintenance_escalation_stages4_seed0055",
+  "seed": 55,
+  "benchmark_family": "maintenance_escalation",
+  "narrative": "A scalable operations benchmark where issue signals move through repeated review and repair stages.",
+  "structural_property": "Each stage contains an undirected review-repair component, and repair output feeds the next stage through directed escalation edges.",
+  "instance_parameters": {
+    "num_stages": 4
+  },
+  "queries": [
+    {
+      "label": "final_repair_given_initial_signal",
+      "target": "Repair_4",
+      "evidence": "Signal_1",
+      "description": "Inspect whether the first detected issue propagates to the final repair stage."
+    },
+    {
+      "label": "final_coordination_given_final_signal",
+      "target": "Review_4 and Repair_4",
+      "evidence": "Signal_4",
+      "description": "Inspect the coupled review and repair response at the final stage."
+    }
+  ],
+  "atom_descriptions": {
+    "Repair_1": "Operators coordinate a repair action at maintenance stage 1.",
+    "Repair_2": "Operators coordinate a repair action at maintenance stage 2.",
+    "Repair_3": "Operators coordinate a repair action at maintenance stage 3.",
+    "Repair_4": "Operators coordinate a repair action at maintenance stage 4.",
+    "Review_1": "Operators review the signal at maintenance stage 1.",
+    "Review_2": "Operators review the signal at maintenance stage 2.",
+    "Review_3": "Operators review the signal at maintenance stage 3.",
+    "Review_4": "Operators review the signal at maintenance stage 4.",
+    "Signal_1": "An issue signal is detected at maintenance stage 1.",
+    "Signal_2": "An issue signal is detected at maintenance stage 2.",
+    "Signal_3": "An issue signal is detected at maintenance stage 3.",
+    "Signal_4": "An issue signal is detected at maintenance stage 4."
+  }
+}

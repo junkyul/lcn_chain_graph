@@ -1,0 +1,33 @@
+# Title: Supreme Court Judicial Power Smoke
+# Summary: A reduced data-backed sanity-check slice of the Supreme Court judicial-power benchmark that keeps the issue atom and an induced three-justice interaction component for downstream smoke tests.
+# Benchmark Family: supreme_court_judicial_power_smoke
+# issue_judicial_power: The Supreme Court case falls in the judicial power issue area.
+# lib_kennedy: Justice Anthony Kennedy casts a liberal vote.
+# lib_rehnquist: Chief Justice William Rehnquist casts a liberal vote.
+# lib_thomas: Justice Clarence Thomas casts a liberal vote.
+
+jp_issue_prior: 0.149 <= P(issue_judicial_power) <= 0.149
+jp_point_j1_f_000: 0.196 <= P(lib_rehnquist | not issue_judicial_power and not lib_kennedy and not lib_thomas) <= 0.196
+jp_point_j1_f_001: 0.651 <= P(lib_rehnquist | not issue_judicial_power and not lib_kennedy and lib_thomas) <= 0.651
+jp_point_j1_f_002: 0.772 <= P(lib_rehnquist | not issue_judicial_power and lib_kennedy and not lib_thomas) <= 0.772
+jp_point_j1_f_003: 0.963 <= P(lib_rehnquist | not issue_judicial_power and lib_kennedy and lib_thomas) <= 0.963
+jp_point_j1_t_000: 0.166 <= P(lib_rehnquist | issue_judicial_power and not lib_kennedy and not lib_thomas) <= 0.166
+jp_point_j1_t_001: 0.603 <= P(lib_rehnquist | issue_judicial_power and not lib_kennedy and lib_thomas) <= 0.603
+jp_point_j1_t_002: 0.734 <= P(lib_rehnquist | issue_judicial_power and lib_kennedy and not lib_thomas) <= 0.734
+jp_point_j1_t_003: 0.955 <= P(lib_rehnquist | issue_judicial_power and lib_kennedy and lib_thomas) <= 0.955
+jp_point_j5_f_000: 0.127 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_thomas) <= 0.127
+jp_point_j5_f_001: 0.295 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_thomas) <= 0.295
+jp_point_j5_f_002: 0.668 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_thomas) <= 0.668
+jp_point_j5_f_003: 0.853 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_thomas) <= 0.853
+jp_point_j5_t_000: 0.09 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_thomas) <= 0.09
+jp_point_j5_t_001: 0.222 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_thomas) <= 0.222
+jp_point_j5_t_002: 0.578 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_thomas) <= 0.578
+jp_point_j5_t_003: 0.798 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_thomas) <= 0.798
+jp_point_j7_f_000: 0.332 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and not lib_kennedy) <= 0.332
+jp_point_j7_f_001: 0.589 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and lib_kennedy) <= 0.589
+jp_point_j7_f_002: 0.791 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and not lib_kennedy) <= 0.791
+jp_point_j7_f_003: 0.916 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and lib_kennedy) <= 0.916
+jp_point_j7_t_000: 0.237 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and not lib_kennedy) <= 0.237
+jp_point_j7_t_001: 0.472 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and lib_kennedy) <= 0.472
+jp_point_j7_t_002: 0.703 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and not lib_kennedy) <= 0.703
+jp_point_j7_t_003: 0.872 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and lib_kennedy) <= 0.872

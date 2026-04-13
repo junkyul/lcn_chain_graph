@@ -1,0 +1,383 @@
+# Title: Supreme Court Judicial Power
+# Summary: A data-backed benchmark derived from the Supreme Court judicial-power fit, with one issue atom feeding a single nine-justice undirected interaction component sourced either from the executed HITON artifacts or a paper-aligned XMRF re-estimation.
+# Benchmark Family: supreme_court_judicial_power
+# issue_judicial_power: The Supreme Court case falls in the judicial power issue area.
+# lib_breyer: Justice Stephen Breyer casts a liberal vote.
+# lib_ginsburg: Justice Ruth Bader Ginsburg casts a liberal vote.
+# lib_kennedy: Justice Anthony Kennedy casts a liberal vote.
+# lib_oconnor: Justice Sandra Day O'Connor casts a liberal vote.
+# lib_rehnquist: Chief Justice William Rehnquist casts a liberal vote.
+# lib_scalia: Justice Antonin Scalia casts a liberal vote.
+# lib_souter: Justice David Souter casts a liberal vote.
+# lib_stevens: Justice John Paul Stevens casts a liberal vote.
+# lib_thomas: Justice Clarence Thomas casts a liberal vote.
+
+jp_issue_prior: 0.149 <= P(issue_judicial_power) <= 0.149
+jp_point_j1_f_000: 0.013 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and not lib_scalia and not lib_kennedy and not lib_thomas) <= 0.013
+jp_point_j1_f_001: 0.056 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and not lib_scalia and not lib_kennedy and lib_thomas) <= 0.056
+jp_point_j1_f_002: 0.098 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and not lib_scalia and lib_kennedy and not lib_thomas) <= 0.098
+jp_point_j1_f_003: 0.331 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and not lib_scalia and lib_kennedy and lib_thomas) <= 0.331
+jp_point_j1_f_004: 0.049 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and lib_scalia and not lib_kennedy and not lib_thomas) <= 0.049
+jp_point_j1_f_005: 0.191 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and lib_scalia and not lib_kennedy and lib_thomas) <= 0.191
+jp_point_j1_f_006: 0.302 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and lib_scalia and lib_kennedy and not lib_thomas) <= 0.302
+jp_point_j1_f_007: 0.663 <= P(lib_rehnquist | not issue_judicial_power and not lib_oconnor and lib_scalia and lib_kennedy and lib_thomas) <= 0.663
+jp_point_j1_f_008: 0.132 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and not lib_scalia and not lib_kennedy and not lib_thomas) <= 0.132
+jp_point_j1_f_009: 0.41 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and not lib_scalia and not lib_kennedy and lib_thomas) <= 0.41
+jp_point_j1_f_010: 0.56 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and not lib_scalia and lib_kennedy and not lib_thomas) <= 0.56
+jp_point_j1_f_011: 0.853 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and not lib_scalia and lib_kennedy and lib_thomas) <= 0.853
+jp_point_j1_f_012: 0.377 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and lib_scalia and not lib_kennedy and not lib_thomas) <= 0.377
+jp_point_j1_f_013: 0.734 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and lib_scalia and not lib_kennedy and lib_thomas) <= 0.734
+jp_point_j1_f_014: 0.835 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and lib_scalia and lib_kennedy and not lib_thomas) <= 0.835
+jp_point_j1_f_015: 0.959 <= P(lib_rehnquist | not issue_judicial_power and lib_oconnor and lib_scalia and lib_kennedy and lib_thomas) <= 0.959
+jp_point_j1_t_000: 0.014 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and not lib_scalia and not lib_kennedy and not lib_thomas) <= 0.014
+jp_point_j1_t_001: 0.063 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and not lib_scalia and not lib_kennedy and lib_thomas) <= 0.063
+jp_point_j1_t_002: 0.109 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and not lib_scalia and lib_kennedy and not lib_thomas) <= 0.109
+jp_point_j1_t_003: 0.359 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and not lib_scalia and lib_kennedy and lib_thomas) <= 0.359
+jp_point_j1_t_004: 0.055 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and lib_scalia and not lib_kennedy and not lib_thomas) <= 0.055
+jp_point_j1_t_005: 0.21 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and lib_scalia and not lib_kennedy and lib_thomas) <= 0.21
+jp_point_j1_t_006: 0.328 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and lib_scalia and lib_kennedy and not lib_thomas) <= 0.328
+jp_point_j1_t_007: 0.69 <= P(lib_rehnquist | issue_judicial_power and not lib_oconnor and lib_scalia and lib_kennedy and lib_thomas) <= 0.69
+jp_point_j1_t_008: 0.147 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and not lib_scalia and not lib_kennedy and not lib_thomas) <= 0.147
+jp_point_j1_t_009: 0.439 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and not lib_scalia and not lib_kennedy and lib_thomas) <= 0.439
+jp_point_j1_t_010: 0.59 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and not lib_scalia and lib_kennedy and not lib_thomas) <= 0.59
+jp_point_j1_t_011: 0.868 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and not lib_scalia and lib_kennedy and lib_thomas) <= 0.868
+jp_point_j1_t_012: 0.406 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and lib_scalia and not lib_kennedy and not lib_thomas) <= 0.406
+jp_point_j1_t_013: 0.757 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and lib_scalia and not lib_kennedy and lib_thomas) <= 0.757
+jp_point_j1_t_014: 0.851 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and lib_scalia and lib_kennedy and not lib_thomas) <= 0.851
+jp_point_j1_t_015: 0.963 <= P(lib_rehnquist | issue_judicial_power and lib_oconnor and lib_scalia and lib_kennedy and lib_thomas) <= 0.963
+jp_point_j2_f_000: 0.248 <= P(lib_stevens | not issue_judicial_power and not lib_souter and not lib_ginsburg and not lib_breyer) <= 0.248
+jp_point_j2_f_001: 0.577 <= P(lib_stevens | not issue_judicial_power and not lib_souter and not lib_ginsburg and lib_breyer) <= 0.577
+jp_point_j2_f_002: 0.612 <= P(lib_stevens | not issue_judicial_power and not lib_souter and lib_ginsburg and not lib_breyer) <= 0.612
+jp_point_j2_f_003: 0.867 <= P(lib_stevens | not issue_judicial_power and not lib_souter and lib_ginsburg and lib_breyer) <= 0.867
+jp_point_j2_f_004: 0.567 <= P(lib_stevens | not issue_judicial_power and lib_souter and not lib_ginsburg and not lib_breyer) <= 0.567
+jp_point_j2_f_005: 0.844 <= P(lib_stevens | not issue_judicial_power and lib_souter and not lib_ginsburg and lib_breyer) <= 0.844
+jp_point_j2_f_006: 0.862 <= P(lib_stevens | not issue_judicial_power and lib_souter and lib_ginsburg and not lib_breyer) <= 0.862
+jp_point_j2_f_007: 0.963 <= P(lib_stevens | not issue_judicial_power and lib_souter and lib_ginsburg and lib_breyer) <= 0.963
+jp_point_j2_t_000: 0.119 <= P(lib_stevens | issue_judicial_power and not lib_souter and not lib_ginsburg and not lib_breyer) <= 0.119
+jp_point_j2_t_001: 0.359 <= P(lib_stevens | issue_judicial_power and not lib_souter and not lib_ginsburg and lib_breyer) <= 0.359
+jp_point_j2_t_002: 0.393 <= P(lib_stevens | issue_judicial_power and not lib_souter and lib_ginsburg and not lib_breyer) <= 0.393
+jp_point_j2_t_003: 0.728 <= P(lib_stevens | issue_judicial_power and not lib_souter and lib_ginsburg and lib_breyer) <= 0.728
+jp_point_j2_t_004: 0.35 <= P(lib_stevens | issue_judicial_power and lib_souter and not lib_ginsburg and not lib_breyer) <= 0.35
+jp_point_j2_t_005: 0.69 <= P(lib_stevens | issue_judicial_power and lib_souter and not lib_ginsburg and lib_breyer) <= 0.69
+jp_point_j2_t_006: 0.72 <= P(lib_stevens | issue_judicial_power and lib_souter and lib_ginsburg and not lib_breyer) <= 0.72
+jp_point_j2_t_007: 0.914 <= P(lib_stevens | issue_judicial_power and lib_souter and lib_ginsburg and lib_breyer) <= 0.914
+jp_point_j3_f_000: 0.016 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.016
+jp_point_j3_f_001: 0.108 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_souter and lib_breyer) <= 0.108
+jp_point_j3_f_002: 0.058 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_souter and not lib_breyer) <= 0.058
+jp_point_j3_f_003: 0.32 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_souter and lib_breyer) <= 0.32
+jp_point_j3_f_004: 0.053 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_souter and not lib_breyer) <= 0.053
+jp_point_j3_f_005: 0.3 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_souter and lib_breyer) <= 0.3
+jp_point_j3_f_006: 0.178 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_souter and not lib_breyer) <= 0.178
+jp_point_j3_f_007: 0.624 <= P(lib_oconnor | not issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_souter and lib_breyer) <= 0.624
+jp_point_j3_f_008: 0.156 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.156
+jp_point_j3_f_009: 0.587 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_souter and lib_breyer) <= 0.587
+jp_point_j3_f_010: 0.418 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_souter and not lib_breyer) <= 0.418
+jp_point_j3_f_011: 0.847 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_souter and lib_breyer) <= 0.847
+jp_point_j3_f_012: 0.395 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_souter and not lib_breyer) <= 0.395
+jp_point_j3_f_013: 0.834 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_souter and lib_breyer) <= 0.834
+jp_point_j3_f_014: 0.717 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and lib_kennedy and lib_souter and not lib_breyer) <= 0.717
+jp_point_j3_f_015: 0.951 <= P(lib_oconnor | not issue_judicial_power and lib_rehnquist and lib_kennedy and lib_souter and lib_breyer) <= 0.951
+jp_point_j3_t_000: 0.022 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.022
+jp_point_j3_t_001: 0.145 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_souter and lib_breyer) <= 0.145
+jp_point_j3_t_002: 0.079 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_souter and not lib_breyer) <= 0.079
+jp_point_j3_t_003: 0.397 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_souter and lib_breyer) <= 0.397
+jp_point_j3_t_004: 0.072 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_souter and not lib_breyer) <= 0.072
+jp_point_j3_t_005: 0.374 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_souter and lib_breyer) <= 0.374
+jp_point_j3_t_006: 0.232 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_souter and not lib_breyer) <= 0.232
+jp_point_j3_t_007: 0.699 <= P(lib_oconnor | issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_souter and lib_breyer) <= 0.699
+jp_point_j3_t_008: 0.206 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.206
+jp_point_j3_t_009: 0.666 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_souter and lib_breyer) <= 0.666
+jp_point_j3_t_010: 0.502 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_souter and not lib_breyer) <= 0.502
+jp_point_j3_t_011: 0.885 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_souter and lib_breyer) <= 0.885
+jp_point_j3_t_012: 0.478 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_souter and not lib_breyer) <= 0.478
+jp_point_j3_t_013: 0.875 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_souter and lib_breyer) <= 0.875
+jp_point_j3_t_014: 0.78 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and lib_kennedy and lib_souter and not lib_breyer) <= 0.78
+jp_point_j3_t_015: 0.965 <= P(lib_oconnor | issue_judicial_power and lib_rehnquist and lib_kennedy and lib_souter and lib_breyer) <= 0.965
+jp_point_j4_f_000: 0.035 <= P(lib_scalia | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_thomas) <= 0.035
+jp_point_j4_f_001: 0.675 <= P(lib_scalia | not issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_thomas) <= 0.675
+jp_point_j4_f_002: 0.091 <= P(lib_scalia | not issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_thomas) <= 0.091
+jp_point_j4_f_003: 0.85 <= P(lib_scalia | not issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_thomas) <= 0.85
+jp_point_j4_f_004: 0.128 <= P(lib_scalia | not issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_thomas) <= 0.128
+jp_point_j4_f_005: 0.892 <= P(lib_scalia | not issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_thomas) <= 0.892
+jp_point_j4_f_006: 0.286 <= P(lib_scalia | not issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_thomas) <= 0.286
+jp_point_j4_f_007: 0.958 <= P(lib_scalia | not issue_judicial_power and lib_rehnquist and lib_kennedy and lib_thomas) <= 0.958
+jp_point_j4_t_000: 0.022 <= P(lib_scalia | issue_judicial_power and not lib_rehnquist and not lib_kennedy and not lib_thomas) <= 0.022
+jp_point_j4_t_001: 0.559 <= P(lib_scalia | issue_judicial_power and not lib_rehnquist and not lib_kennedy and lib_thomas) <= 0.559
+jp_point_j4_t_002: 0.058 <= P(lib_scalia | issue_judicial_power and not lib_rehnquist and lib_kennedy and not lib_thomas) <= 0.058
+jp_point_j4_t_003: 0.776 <= P(lib_scalia | issue_judicial_power and not lib_rehnquist and lib_kennedy and lib_thomas) <= 0.776
+jp_point_j4_t_004: 0.082 <= P(lib_scalia | issue_judicial_power and lib_rehnquist and not lib_kennedy and not lib_thomas) <= 0.082
+jp_point_j4_t_005: 0.834 <= P(lib_scalia | issue_judicial_power and lib_rehnquist and not lib_kennedy and lib_thomas) <= 0.834
+jp_point_j4_t_006: 0.196 <= P(lib_scalia | issue_judicial_power and lib_rehnquist and lib_kennedy and not lib_thomas) <= 0.196
+jp_point_j4_t_007: 0.932 <= P(lib_scalia | issue_judicial_power and lib_rehnquist and lib_kennedy and lib_thomas) <= 0.932
+jp_point_j5_f_000: 0.023 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.023
+jp_point_j5_f_001: 0.06 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.06
+jp_point_j5_f_002: 0.066 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.066
+jp_point_j5_f_003: 0.162 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.162
+jp_point_j5_f_004: 0.067 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.067
+jp_point_j5_f_005: 0.164 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.164
+jp_point_j5_f_006: 0.179 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.179
+jp_point_j5_f_007: 0.374 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.374
+jp_point_j5_f_008: 0.059 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.059
+jp_point_j5_f_009: 0.148 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.148
+jp_point_j5_f_010: 0.161 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.161
+jp_point_j5_f_011: 0.346 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.346
+jp_point_j5_f_012: 0.163 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.163
+jp_point_j5_f_013: 0.348 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.348
+jp_point_j5_f_014: 0.373 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.373
+jp_point_j5_f_015: 0.62 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.62
+jp_point_j5_f_016: 0.075 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.075
+jp_point_j5_f_017: 0.183 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.183
+jp_point_j5_f_018: 0.199 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.199
+jp_point_j5_f_019: 0.405 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.405
+jp_point_j5_f_020: 0.201 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.201
+jp_point_j5_f_021: 0.408 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.408
+jp_point_j5_f_022: 0.434 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.434
+jp_point_j5_f_023: 0.678 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.678
+jp_point_j5_f_024: 0.182 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.182
+jp_point_j5_f_025: 0.379 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.379
+jp_point_j5_f_026: 0.404 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.404
+jp_point_j5_f_027: 0.65 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.65
+jp_point_j5_f_028: 0.407 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.407
+jp_point_j5_f_029: 0.653 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.653
+jp_point_j5_f_030: 0.677 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.677
+jp_point_j5_f_031: 0.852 <= P(lib_kennedy | not issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.852
+jp_point_j5_f_032: 0.162 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.162
+jp_point_j5_f_033: 0.347 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.347
+jp_point_j5_f_034: 0.371 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.371
+jp_point_j5_f_035: 0.618 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.618
+jp_point_j5_f_036: 0.374 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.374
+jp_point_j5_f_037: 0.621 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.621
+jp_point_j5_f_038: 0.646 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.646
+jp_point_j5_f_039: 0.833 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.833
+jp_point_j5_f_040: 0.346 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.346
+jp_point_j5_f_041: 0.592 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.592
+jp_point_j5_f_042: 0.617 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.617
+jp_point_j5_f_043: 0.816 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.816
+jp_point_j5_f_044: 0.62 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.62
+jp_point_j5_f_045: 0.817 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.817
+jp_point_j5_f_046: 0.833 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.833
+jp_point_j5_f_047: 0.932 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.932
+jp_point_j5_f_048: 0.405 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.405
+jp_point_j5_f_049: 0.652 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.652
+jp_point_j5_f_050: 0.675 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.675
+jp_point_j5_f_051: 0.851 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.851
+jp_point_j5_f_052: 0.678 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.678
+jp_point_j5_f_053: 0.852 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.852
+jp_point_j5_f_054: 0.865 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.865
+jp_point_j5_f_055: 0.946 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.946
+jp_point_j5_f_056: 0.651 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.651
+jp_point_j5_f_057: 0.836 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.836
+jp_point_j5_f_058: 0.85 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.85
+jp_point_j5_f_059: 0.94 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.94
+jp_point_j5_f_060: 0.852 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.852
+jp_point_j5_f_061: 0.94 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.94
+jp_point_j5_f_062: 0.946 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.946
+jp_point_j5_f_063: 0.98 <= P(lib_kennedy | not issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.98
+jp_point_j5_t_000: 0.032 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.032
+jp_point_j5_t_001: 0.083 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.083
+jp_point_j5_t_002: 0.091 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.091
+jp_point_j5_t_003: 0.215 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.215
+jp_point_j5_t_004: 0.092 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.092
+jp_point_j5_t_005: 0.217 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.217
+jp_point_j5_t_006: 0.236 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.236
+jp_point_j5_t_007: 0.459 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.459
+jp_point_j5_t_008: 0.082 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.082
+jp_point_j5_t_009: 0.197 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.197
+jp_point_j5_t_010: 0.215 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.215
+jp_point_j5_t_011: 0.428 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.428
+jp_point_j5_t_012: 0.217 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.217
+jp_point_j5_t_013: 0.431 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.431
+jp_point_j5_t_014: 0.458 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.458
+jp_point_j5_t_015: 0.698 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.698
+jp_point_j5_t_016: 0.104 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.104
+jp_point_j5_t_017: 0.241 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.241
+jp_point_j5_t_018: 0.261 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.261
+jp_point_j5_t_019: 0.491 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.491
+jp_point_j5_t_020: 0.263 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.263
+jp_point_j5_t_021: 0.495 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.495
+jp_point_j5_t_022: 0.521 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.521
+jp_point_j5_t_023: 0.749 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.749
+jp_point_j5_t_024: 0.24 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.24
+jp_point_j5_t_025: 0.464 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.464
+jp_point_j5_t_026: 0.491 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.491
+jp_point_j5_t_027: 0.725 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.725
+jp_point_j5_t_028: 0.494 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.494
+jp_point_j5_t_029: 0.728 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.728
+jp_point_j5_t_030: 0.748 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.748
+jp_point_j5_t_031: 0.891 <= P(lib_kennedy | issue_judicial_power and not lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.891
+jp_point_j5_t_032: 0.215 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.215
+jp_point_j5_t_033: 0.43 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.43
+jp_point_j5_t_034: 0.456 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.456
+jp_point_j5_t_035: 0.697 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.697
+jp_point_j5_t_036: 0.459 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.459
+jp_point_j5_t_037: 0.699 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.699
+jp_point_j5_t_038: 0.721 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.721
+jp_point_j5_t_039: 0.876 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.876
+jp_point_j5_t_040: 0.429 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.429
+jp_point_j5_t_041: 0.673 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.673
+jp_point_j5_t_042: 0.696 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.696
+jp_point_j5_t_043: 0.863 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.863
+jp_point_j5_t_044: 0.698 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.698
+jp_point_j5_t_045: 0.864 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.864
+jp_point_j5_t_046: 0.876 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.876
+jp_point_j5_t_047: 0.951 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and not lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.951
+jp_point_j5_t_048: 0.492 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.492
+jp_point_j5_t_049: 0.726 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.726
+jp_point_j5_t_050: 0.747 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.747
+jp_point_j5_t_051: 0.89 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.89
+jp_point_j5_t_052: 0.749 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.749
+jp_point_j5_t_053: 0.891 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.891
+jp_point_j5_t_054: 0.901 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.901
+jp_point_j5_t_055: 0.962 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and not lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.962
+jp_point_j5_t_056: 0.726 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and not lib_ginsburg) <= 0.726
+jp_point_j5_t_057: 0.879 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and not lib_thomas and lib_ginsburg) <= 0.879
+jp_point_j5_t_058: 0.89 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and not lib_ginsburg) <= 0.89
+jp_point_j5_t_059: 0.957 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and not lib_souter and lib_thomas and lib_ginsburg) <= 0.957
+jp_point_j5_t_060: 0.891 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and not lib_ginsburg) <= 0.891
+jp_point_j5_t_061: 0.957 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and not lib_thomas and lib_ginsburg) <= 0.957
+jp_point_j5_t_062: 0.961 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and not lib_ginsburg) <= 0.961
+jp_point_j5_t_063: 0.986 <= P(lib_kennedy | issue_judicial_power and lib_rehnquist and lib_oconnor and lib_scalia and lib_souter and lib_thomas and lib_ginsburg) <= 0.986
+jp_point_j6_f_000: 0.039 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.039
+jp_point_j6_f_001: 0.12 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.12
+jp_point_j6_f_002: 0.327 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.327
+jp_point_j6_f_003: 0.62 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.62
+jp_point_j6_f_004: 0.111 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.111
+jp_point_j6_f_005: 0.296 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.296
+jp_point_j6_f_006: 0.6 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.6
+jp_point_j6_f_007: 0.835 <= P(lib_souter | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.835
+jp_point_j6_f_008: 0.136 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.136
+jp_point_j6_f_009: 0.345 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.345
+jp_point_j6_f_010: 0.654 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.654
+jp_point_j6_f_011: 0.864 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.864
+jp_point_j6_f_012: 0.326 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.326
+jp_point_j6_f_013: 0.62 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.62
+jp_point_j6_f_014: 0.853 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.853
+jp_point_j6_f_015: 0.951 <= P(lib_souter | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.951
+jp_point_j6_f_016: 0.138 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.138
+jp_point_j6_f_017: 0.35 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.35
+jp_point_j6_f_018: 0.659 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.659
+jp_point_j6_f_019: 0.866 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.866
+jp_point_j6_f_020: 0.331 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.331
+jp_point_j6_f_021: 0.625 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.625
+jp_point_j6_f_022: 0.856 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.856
+jp_point_j6_f_023: 0.952 <= P(lib_souter | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.952
+jp_point_j6_f_024: 0.384 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.384
+jp_point_j6_f_025: 0.677 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.677
+jp_point_j6_f_026: 0.882 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.882
+jp_point_j6_f_027: 0.962 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.962
+jp_point_j6_f_028: 0.658 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.658
+jp_point_j6_f_029: 0.866 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.866
+jp_point_j6_f_030: 0.959 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.959
+jp_point_j6_f_031: 0.987 <= P(lib_souter | not issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.987
+jp_point_j6_t_000: 0.037 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.037
+jp_point_j6_t_001: 0.113 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.113
+jp_point_j6_t_002: 0.313 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.313
+jp_point_j6_t_003: 0.605 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.605
+jp_point_j6_t_004: 0.105 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.105
+jp_point_j6_t_005: 0.283 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.283
+jp_point_j6_t_006: 0.585 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.585
+jp_point_j6_t_007: 0.826 <= P(lib_souter | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.826
+jp_point_j6_t_008: 0.128 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.128
+jp_point_j6_t_009: 0.331 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.331
+jp_point_j6_t_010: 0.639 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.639
+jp_point_j6_t_011: 0.856 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.856
+jp_point_j6_t_012: 0.313 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.313
+jp_point_j6_t_013: 0.604 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.604
+jp_point_j6_t_014: 0.845 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.845
+jp_point_j6_t_015: 0.948 <= P(lib_souter | issue_judicial_power and not lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.948
+jp_point_j6_t_016: 0.131 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.131
+jp_point_j6_t_017: 0.336 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.336
+jp_point_j6_t_018: 0.644 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.644
+jp_point_j6_t_019: 0.859 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.859
+jp_point_j6_t_020: 0.317 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.317
+jp_point_j6_t_021: 0.61 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.61
+jp_point_j6_t_022: 0.848 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.848
+jp_point_j6_t_023: 0.949 <= P(lib_souter | issue_judicial_power and lib_stevens and not lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.949
+jp_point_j6_t_024: 0.369 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.369
+jp_point_j6_t_025: 0.662 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.662
+jp_point_j6_t_026: 0.875 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.875
+jp_point_j6_t_027: 0.959 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and not lib_kennedy and lib_ginsburg and lib_breyer) <= 0.959
+jp_point_j6_t_028: 0.643 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and not lib_breyer) <= 0.643
+jp_point_j6_t_029: 0.858 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and not lib_ginsburg and lib_breyer) <= 0.858
+jp_point_j6_t_030: 0.956 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and not lib_breyer) <= 0.956
+jp_point_j6_t_031: 0.986 <= P(lib_souter | issue_judicial_power and lib_stevens and lib_oconnor and lib_kennedy and lib_ginsburg and lib_breyer) <= 0.986
+jp_point_j7_f_000: 0.014 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and not lib_scalia and not lib_kennedy) <= 0.014
+jp_point_j7_f_001: 0.041 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and not lib_scalia and lib_kennedy) <= 0.041
+jp_point_j7_f_002: 0.441 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and lib_scalia and not lib_kennedy) <= 0.441
+jp_point_j7_f_003: 0.707 <= P(lib_thomas | not issue_judicial_power and not lib_rehnquist and lib_scalia and lib_kennedy) <= 0.707
+jp_point_j7_f_004: 0.06 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and not lib_scalia and not lib_kennedy) <= 0.06
+jp_point_j7_f_005: 0.163 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and not lib_scalia and lib_kennedy) <= 0.163
+jp_point_j7_f_006: 0.783 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and lib_scalia and not lib_kennedy) <= 0.783
+jp_point_j7_f_007: 0.916 <= P(lib_thomas | not issue_judicial_power and lib_rehnquist and lib_scalia and lib_kennedy) <= 0.916
+jp_point_j7_t_000: 0.025 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and not lib_scalia and not lib_kennedy) <= 0.025
+jp_point_j7_t_001: 0.072 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and not lib_scalia and lib_kennedy) <= 0.072
+jp_point_j7_t_002: 0.589 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and lib_scalia and not lib_kennedy) <= 0.589
+jp_point_j7_t_003: 0.814 <= P(lib_thomas | issue_judicial_power and not lib_rehnquist and lib_scalia and lib_kennedy) <= 0.814
+jp_point_j7_t_004: 0.104 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and not lib_scalia and not lib_kennedy) <= 0.104
+jp_point_j7_t_005: 0.261 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and not lib_scalia and lib_kennedy) <= 0.261
+jp_point_j7_t_006: 0.867 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and lib_scalia and not lib_kennedy) <= 0.867
+jp_point_j7_t_007: 0.952 <= P(lib_thomas | issue_judicial_power and lib_rehnquist and lib_scalia and lib_kennedy) <= 0.952
+jp_point_j8_f_000: 0.04 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.04
+jp_point_j8_f_001: 0.248 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and not lib_kennedy and not lib_souter and lib_breyer) <= 0.248
+jp_point_j8_f_002: 0.335 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and not lib_kennedy and lib_souter and not lib_breyer) <= 0.335
+jp_point_j8_f_003: 0.798 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and not lib_kennedy and lib_souter and lib_breyer) <= 0.798
+jp_point_j8_f_004: 0.103 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and lib_kennedy and not lib_souter and not lib_breyer) <= 0.103
+jp_point_j8_f_005: 0.475 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and lib_kennedy and not lib_souter and lib_breyer) <= 0.475
+jp_point_j8_f_006: 0.58 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and lib_kennedy and lib_souter and not lib_breyer) <= 0.58
+jp_point_j8_f_007: 0.916 <= P(lib_ginsburg | not issue_judicial_power and not lib_stevens and lib_kennedy and lib_souter and lib_breyer) <= 0.916
+jp_point_j8_f_008: 0.167 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.167
+jp_point_j8_f_009: 0.611 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and not lib_kennedy and not lib_souter and lib_breyer) <= 0.611
+jp_point_j8_f_010: 0.706 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and not lib_kennedy and lib_souter and not lib_breyer) <= 0.706
+jp_point_j8_f_011: 0.95 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and not lib_kennedy and lib_souter and lib_breyer) <= 0.95
+jp_point_j8_f_012: 0.354 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and lib_kennedy and not lib_souter and not lib_breyer) <= 0.354
+jp_point_j8_f_013: 0.812 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and lib_kennedy and not lib_souter and lib_breyer) <= 0.812
+jp_point_j8_f_014: 0.868 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and lib_kennedy and lib_souter and not lib_breyer) <= 0.868
+jp_point_j8_f_015: 0.981 <= P(lib_ginsburg | not issue_judicial_power and lib_stevens and lib_kennedy and lib_souter and lib_breyer) <= 0.981
+jp_point_j8_t_000: 0.023 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.023
+jp_point_j8_t_001: 0.156 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and not lib_kennedy and not lib_souter and lib_breyer) <= 0.156
+jp_point_j8_t_002: 0.221 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and not lib_kennedy and lib_souter and not lib_breyer) <= 0.221
+jp_point_j8_t_003: 0.69 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and not lib_kennedy and lib_souter and lib_breyer) <= 0.69
+jp_point_j8_t_004: 0.061 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and lib_kennedy and not lib_souter and not lib_breyer) <= 0.061
+jp_point_j8_t_005: 0.337 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and lib_kennedy and not lib_souter and lib_breyer) <= 0.337
+jp_point_j8_t_006: 0.437 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and lib_kennedy and lib_souter and not lib_breyer) <= 0.437
+jp_point_j8_t_007: 0.859 <= P(lib_ginsburg | issue_judicial_power and not lib_stevens and lib_kennedy and lib_souter and lib_breyer) <= 0.859
+jp_point_j8_t_008: 0.101 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and not lib_kennedy and not lib_souter and not lib_breyer) <= 0.101
+jp_point_j8_t_009: 0.469 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and not lib_kennedy and not lib_souter and lib_breyer) <= 0.469
+jp_point_j8_t_010: 0.575 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and not lib_kennedy and lib_souter and not lib_breyer) <= 0.575
+jp_point_j8_t_011: 0.914 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and not lib_kennedy and lib_souter and lib_breyer) <= 0.914
+jp_point_j8_t_012: 0.236 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and lib_kennedy and not lib_souter and not lib_breyer) <= 0.236
+jp_point_j8_t_013: 0.708 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and lib_kennedy and not lib_souter and lib_breyer) <= 0.708
+jp_point_j8_t_014: 0.788 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and lib_kennedy and lib_souter and not lib_breyer) <= 0.788
+jp_point_j8_t_015: 0.967 <= P(lib_ginsburg | issue_judicial_power and lib_stevens and lib_kennedy and lib_souter and lib_breyer) <= 0.967
+jp_point_j9_f_000: 0.034 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.034
+jp_point_j9_f_001: 0.214 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_souter and lib_ginsburg) <= 0.214
+jp_point_j9_f_002: 0.104 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_souter and not lib_ginsburg) <= 0.104
+jp_point_j9_f_003: 0.478 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and not lib_oconnor and lib_souter and lib_ginsburg) <= 0.478
+jp_point_j9_f_004: 0.21 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.21
+jp_point_j9_f_005: 0.677 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and lib_oconnor and not lib_souter and lib_ginsburg) <= 0.677
+jp_point_j9_f_006: 0.472 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_souter and not lib_ginsburg) <= 0.472
+jp_point_j9_f_007: 0.875 <= P(lib_breyer | not issue_judicial_power and not lib_stevens and lib_oconnor and lib_souter and lib_ginsburg) <= 0.875
+jp_point_j9_f_008: 0.125 <= P(lib_breyer | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.125
+jp_point_j9_f_009: 0.53 <= P(lib_breyer | not issue_judicial_power and lib_stevens and not lib_oconnor and not lib_souter and lib_ginsburg) <= 0.53
+jp_point_j9_f_010: 0.325 <= P(lib_breyer | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_souter and not lib_ginsburg) <= 0.325
+jp_point_j9_f_011: 0.791 <= P(lib_breyer | not issue_judicial_power and lib_stevens and not lib_oconnor and lib_souter and lib_ginsburg) <= 0.791
+jp_point_j9_f_012: 0.524 <= P(lib_breyer | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.524
+jp_point_j9_f_013: 0.896 <= P(lib_breyer | not issue_judicial_power and lib_stevens and lib_oconnor and not lib_souter and lib_ginsburg) <= 0.896
+jp_point_j9_f_014: 0.787 <= P(lib_breyer | not issue_judicial_power and lib_stevens and lib_oconnor and lib_souter and not lib_ginsburg) <= 0.787
+jp_point_j9_f_015: 0.967 <= P(lib_breyer | not issue_judicial_power and lib_stevens and lib_oconnor and lib_souter and lib_ginsburg) <= 0.967
+jp_point_j9_t_000: 0.034 <= P(lib_breyer | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.034
+jp_point_j9_t_001: 0.218 <= P(lib_breyer | issue_judicial_power and not lib_stevens and not lib_oconnor and not lib_souter and lib_ginsburg) <= 0.218
+jp_point_j9_t_002: 0.107 <= P(lib_breyer | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_souter and not lib_ginsburg) <= 0.107
+jp_point_j9_t_003: 0.484 <= P(lib_breyer | issue_judicial_power and not lib_stevens and not lib_oconnor and lib_souter and lib_ginsburg) <= 0.484
+jp_point_j9_t_004: 0.214 <= P(lib_breyer | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.214
+jp_point_j9_t_005: 0.682 <= P(lib_breyer | issue_judicial_power and not lib_stevens and lib_oconnor and not lib_souter and lib_ginsburg) <= 0.682
+jp_point_j9_t_006: 0.478 <= P(lib_breyer | issue_judicial_power and not lib_stevens and lib_oconnor and lib_souter and not lib_ginsburg) <= 0.478
+jp_point_j9_t_007: 0.878 <= P(lib_breyer | issue_judicial_power and not lib_stevens and lib_oconnor and lib_souter and lib_ginsburg) <= 0.878
+jp_point_j9_t_008: 0.128 <= P(lib_breyer | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.128
+jp_point_j9_t_009: 0.536 <= P(lib_breyer | issue_judicial_power and lib_stevens and not lib_oconnor and not lib_souter and lib_ginsburg) <= 0.536
+jp_point_j9_t_010: 0.33 <= P(lib_breyer | issue_judicial_power and lib_stevens and not lib_oconnor and lib_souter and not lib_ginsburg) <= 0.33
+jp_point_j9_t_011: 0.795 <= P(lib_breyer | issue_judicial_power and lib_stevens and not lib_oconnor and lib_souter and lib_ginsburg) <= 0.795
+jp_point_j9_t_012: 0.53 <= P(lib_breyer | issue_judicial_power and lib_stevens and lib_oconnor and not lib_souter and not lib_ginsburg) <= 0.53
+jp_point_j9_t_013: 0.899 <= P(lib_breyer | issue_judicial_power and lib_stevens and lib_oconnor and not lib_souter and lib_ginsburg) <= 0.899
+jp_point_j9_t_014: 0.791 <= P(lib_breyer | issue_judicial_power and lib_stevens and lib_oconnor and lib_souter and not lib_ginsburg) <= 0.791
+jp_point_j9_t_015: 0.968 <= P(lib_breyer | issue_judicial_power and lib_stevens and lib_oconnor and lib_souter and lib_ginsburg) <= 0.968

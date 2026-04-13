@@ -1,0 +1,15 @@
+# Title: Demo Chain Graph LCN
+# Summary: A small hand-written LCN scaffold for the new lcn_chain_graph repository.
+# Benchmark Family: demo_chain_graph
+# Alarm: Alarm is triggered.
+# Burglary: Burglary occurs.
+# Call: A resident calls about the event.
+# Concern: A resident becomes concerned.
+# Earthquake: Earthquake occurs.
+
+prior_1: 0.1 <= P(Burglary) <= 0.2
+prior_2: 0.05 <= P(Earthquake) <= 0.12
+prior_3: 0.2 <= P(Alarm) <= 0.35
+component_1: 0.18 <= P(Call and Concern) <= 0.38
+link_1: 0.45 <= P(Alarm | Burglary and Earthquake) <= 0.72
+link_2: 0.55 <= P(Call and Concern | Alarm) <= 0.82

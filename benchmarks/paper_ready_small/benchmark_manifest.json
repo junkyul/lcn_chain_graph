@@ -1,0 +1,131 @@
+{
+  "benchmark_name": "paper_ready_small",
+  "benchmark_root": ".",
+  "lcn_input_dir": "lcn",
+  "experiment_input_dir": "benchmarks/paper_ready_small",
+  "recommended_run_experiment": {
+    "input_dir": "benchmarks/paper_ready_small",
+    "benchmark": "paper_ready_small",
+    "algorithms": [
+      "ariel"
+    ]
+  },
+  "downstream_algorithm_guidance": {
+    "recommended_algorithms": [
+      "ariel"
+    ],
+    "unsupported_algorithms": [
+      "ibp",
+      "ccte",
+      "ccte_e",
+      "approxlp"
+    ],
+    "has_compound_parent_components": true,
+    "max_parent_component_size": 2,
+    "notes": [
+      "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+      "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+    ]
+  },
+  "instance_count": 3,
+  "family_ids": [
+    "alarm_response",
+    "clinic_triage",
+    "maintenance_escalation"
+  ],
+  "instances": [
+    {
+      "index": 1,
+      "lcn_file_name": "paper_ready_small_n5_1.lcn",
+      "lcn_relative_path": "lcn/paper_ready_small_n5_1.lcn",
+      "experiment_lcn_relative_path": "benchmarks/paper_ready_small/paper_ready_small_n5_1.lcn",
+      "metadata_relative_path": "metadata/paper_ready_small_n5_1.metadata.json",
+      "structural_report_relative_path": "reports/paper_ready_small_n5_1.structural_report.json",
+      "scenario_relative_path": "scenarios/paper_ready_small_n5_1.scenario.md",
+      "source_instance_name": "alarm_response_seed0042",
+      "source_family_id": "alarm_response",
+      "num_atoms": 5,
+      "num_sentences": 9,
+      "instance_parameters": {},
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "lcn_file_name": "paper_ready_small_n5_2.lcn",
+      "lcn_relative_path": "lcn/paper_ready_small_n5_2.lcn",
+      "experiment_lcn_relative_path": "benchmarks/paper_ready_small/paper_ready_small_n5_2.lcn",
+      "metadata_relative_path": "metadata/paper_ready_small_n5_2.metadata.json",
+      "structural_report_relative_path": "reports/paper_ready_small_n5_2.structural_report.json",
+      "scenario_relative_path": "scenarios/paper_ready_small_n5_2.scenario.md",
+      "source_instance_name": "clinic_triage_seed0048",
+      "source_family_id": "clinic_triage",
+      "num_atoms": 5,
+      "num_sentences": 10,
+      "instance_parameters": {},
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "lcn_file_name": "paper_ready_small_n12_3.lcn",
+      "lcn_relative_path": "lcn/paper_ready_small_n12_3.lcn",
+      "experiment_lcn_relative_path": "benchmarks/paper_ready_small/paper_ready_small_n12_3.lcn",
+      "metadata_relative_path": "metadata/paper_ready_small_n12_3.metadata.json",
+      "structural_report_relative_path": "reports/paper_ready_small_n12_3.structural_report.json",
+      "scenario_relative_path": "scenarios/paper_ready_small_n12_3.scenario.md",
+      "source_instance_name": "maintenance_escalation_stages4_seed0055",
+      "source_family_id": "maintenance_escalation",
+      "num_atoms": 12,
+      "num_sentences": 23,
+      "instance_parameters": {
+        "num_stages": 4
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": true,
+        "max_parent_component_size": 2,
+        "notes": [
+          "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+          "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+        ]
+      }
+    }
+  ]
+}

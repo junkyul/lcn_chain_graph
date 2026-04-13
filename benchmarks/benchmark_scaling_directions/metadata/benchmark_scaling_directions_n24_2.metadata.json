@@ -1,0 +1,53 @@
+{
+  "family_id": "clinic_referral_chain",
+  "title": "Clinic Referral Chain",
+  "instance_name": "clinic_referral_chain_stages4_team4_seed0073",
+  "seed": 73,
+  "benchmark_family": "clinic_referral_chain",
+  "narrative": "A scalable referral benchmark where each clinic stage has a coordinated review team before passing a decision to the next stage.",
+  "structural_property": "Each stage contains an undirected review-team component, and the team decision feeds the next referral stage through directed edges, so increasing team size widens the family scope.",
+  "instance_parameters": {
+    "num_stages": 4,
+    "team_size": 4
+  },
+  "queries": [
+    {
+      "label": "final_decision_given_initial_referral",
+      "target": "Decision_4",
+      "evidence": "Referral_1",
+      "description": "Inspect whether the initial referral propagates through the full referral chain."
+    },
+    {
+      "label": "final_team_alignment_given_final_referral",
+      "target": "Review_4_1 and Review_4_2 and Review_4_3 and Review_4_4",
+      "evidence": "Referral_4",
+      "description": "Inspect the full coordination state of the final clinic review team."
+    }
+  ],
+  "atom_descriptions": {
+    "Decision_1": "Clinic stage 1 reaches a referral decision.",
+    "Decision_2": "Clinic stage 2 reaches a referral decision.",
+    "Decision_3": "Clinic stage 3 reaches a referral decision.",
+    "Decision_4": "Clinic stage 4 reaches a referral decision.",
+    "Referral_1": "A patient case is referred into clinic stage 1.",
+    "Referral_2": "A patient case is referred into clinic stage 2.",
+    "Referral_3": "A patient case is referred into clinic stage 3.",
+    "Referral_4": "A patient case is referred into clinic stage 4.",
+    "Review_1_1": "Reviewer 1 evaluates the case at clinic stage 1.",
+    "Review_1_2": "Reviewer 2 evaluates the case at clinic stage 1.",
+    "Review_1_3": "Reviewer 3 evaluates the case at clinic stage 1.",
+    "Review_1_4": "Reviewer 4 evaluates the case at clinic stage 1.",
+    "Review_2_1": "Reviewer 1 evaluates the case at clinic stage 2.",
+    "Review_2_2": "Reviewer 2 evaluates the case at clinic stage 2.",
+    "Review_2_3": "Reviewer 3 evaluates the case at clinic stage 2.",
+    "Review_2_4": "Reviewer 4 evaluates the case at clinic stage 2.",
+    "Review_3_1": "Reviewer 1 evaluates the case at clinic stage 3.",
+    "Review_3_2": "Reviewer 2 evaluates the case at clinic stage 3.",
+    "Review_3_3": "Reviewer 3 evaluates the case at clinic stage 3.",
+    "Review_3_4": "Reviewer 4 evaluates the case at clinic stage 3.",
+    "Review_4_1": "Reviewer 1 evaluates the case at clinic stage 4.",
+    "Review_4_2": "Reviewer 2 evaluates the case at clinic stage 4.",
+    "Review_4_3": "Reviewer 3 evaluates the case at clinic stage 4.",
+    "Review_4_4": "Reviewer 4 evaluates the case at clinic stage 4."
+  }
+}

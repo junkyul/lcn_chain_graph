@@ -1,0 +1,101 @@
+{
+  "benchmark_name": "supreme_court_judicial_power_variants",
+  "benchmark_root": ".",
+  "lcn_input_dir": "lcn",
+  "experiment_input_dir": "benchmarks/supreme_court_judicial_power_variants",
+  "recommended_run_experiment": {
+    "input_dir": "benchmarks/supreme_court_judicial_power_variants",
+    "benchmark": "supreme_court_judicial_power_variants",
+    "algorithms": [
+      "ariel"
+    ]
+  },
+  "downstream_algorithm_guidance": {
+    "recommended_algorithms": [
+      "ariel"
+    ],
+    "unsupported_algorithms": [
+      "ibp",
+      "ccte",
+      "ccte_e",
+      "approxlp"
+    ],
+    "has_compound_parent_components": false,
+    "max_parent_component_size": 1,
+    "notes": [
+      "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+    ]
+  },
+  "instance_count": 2,
+  "family_ids": [
+    "supreme_court_judicial_power"
+  ],
+  "instances": [
+    {
+      "index": 1,
+      "lcn_file_name": "supreme_court_judicial_power_variants_n10_1.lcn",
+      "lcn_relative_path": "lcn/supreme_court_judicial_power_variants_n10_1.lcn",
+      "experiment_lcn_relative_path": "benchmarks/supreme_court_judicial_power_variants/supreme_court_judicial_power_variants_n10_1.lcn",
+      "metadata_relative_path": "metadata/supreme_court_judicial_power_variants_n10_1.metadata.json",
+      "structural_report_relative_path": "reports/supreme_court_judicial_power_variants_n10_1.structural_report.json",
+      "scenario_relative_path": "scenarios/supreme_court_judicial_power_variants_n10_1.scenario.md",
+      "source_instance_name": "supreme_court_judicial_power_point_seed0000",
+      "source_family_id": "supreme_court_judicial_power",
+      "num_atoms": 10,
+      "num_sentences": 369,
+      "instance_parameters": {
+        "variant": "point",
+        "parameter_source": "hiton"
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "lcn_file_name": "supreme_court_judicial_power_variants_n10_2.lcn",
+      "lcn_relative_path": "lcn/supreme_court_judicial_power_variants_n10_2.lcn",
+      "experiment_lcn_relative_path": "benchmarks/supreme_court_judicial_power_variants/supreme_court_judicial_power_variants_n10_2.lcn",
+      "metadata_relative_path": "metadata/supreme_court_judicial_power_variants_n10_2.metadata.json",
+      "structural_report_relative_path": "reports/supreme_court_judicial_power_variants_n10_2.structural_report.json",
+      "scenario_relative_path": "scenarios/supreme_court_judicial_power_variants_n10_2.scenario.md",
+      "source_instance_name": "supreme_court_judicial_power_bootstrap_seed0000",
+      "source_family_id": "supreme_court_judicial_power",
+      "num_atoms": 10,
+      "num_sentences": 369,
+      "instance_parameters": {
+        "variant": "bootstrap",
+        "parameter_source": "hiton"
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      }
+    }
+  ]
+}

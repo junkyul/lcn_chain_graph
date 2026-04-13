@@ -1,0 +1,39 @@
+# Title: Maintenance Escalation
+# Summary: A scalable operations benchmark where issue signals move through repeated review and repair stages.
+# Benchmark Family: maintenance_escalation
+# Repair_1: Operators coordinate a repair action at maintenance stage 1.
+# Repair_2: Operators coordinate a repair action at maintenance stage 2.
+# Repair_3: Operators coordinate a repair action at maintenance stage 3.
+# Repair_4: Operators coordinate a repair action at maintenance stage 4.
+# Review_1: Operators review the signal at maintenance stage 1.
+# Review_2: Operators review the signal at maintenance stage 2.
+# Review_3: Operators review the signal at maintenance stage 3.
+# Review_4: Operators review the signal at maintenance stage 4.
+# Signal_1: An issue signal is detected at maintenance stage 1.
+# Signal_2: An issue signal is detected at maintenance stage 2.
+# Signal_3: An issue signal is detected at maintenance stage 3.
+# Signal_4: An issue signal is detected at maintenance stage 4.
+
+prior_1: 0.0 <= P(Repair_1) <= 0.22
+prior_2: 0.024 <= P(Repair_2) <= 0.217
+prior_3: 0.21 <= P(Repair_3) <= 0.404
+prior_4: 0.1 <= P(Repair_4) <= 0.223
+prior_5: 0.158 <= P(Review_1) <= 0.392
+prior_6: 0.18 <= P(Review_2) <= 0.338
+prior_7: 0.118 <= P(Review_3) <= 0.251
+prior_8: 0.206 <= P(Review_4) <= 0.343
+prior_9: 0.137 <= P(Signal_1) <= 0.311
+prior_10: 0.217 <= P(Signal_2) <= 0.284
+prior_11: 0.049 <= P(Signal_3) <= 0.236
+prior_12: 0.129 <= P(Signal_4) <= 0.339
+component_1: 0.0 <= P(Repair_1 and Review_1) <= 0.22
+component_2: 0.024 <= P(Repair_2 and Review_2) <= 0.217
+component_3: 0.118 <= P(Repair_3 and Review_3) <= 0.251
+component_4: 0.1 <= P(Repair_4 and Review_4) <= 0.223
+link_1: 0.644 <= P(Repair_1 and Review_1 | Signal_1) <= 0.718
+link_2: 0.686 <= P(Signal_2 | Repair_1 and Review_1) <= 0.797
+link_3: 0.365 <= P(Repair_2 and Review_2 | Signal_2) <= 0.456
+link_4: 0.366 <= P(Signal_3 | Repair_2 and Review_2) <= 0.577
+link_5: 0.25 <= P(Repair_3 and Review_3 | Signal_3) <= 0.407
+link_6: 0.401 <= P(Signal_4 | Repair_3 and Review_3) <= 0.51
+link_7: 0.184 <= P(Repair_4 and Review_4 | Signal_4) <= 0.367

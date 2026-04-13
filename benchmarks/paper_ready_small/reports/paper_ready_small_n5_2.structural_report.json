@@ -1,0 +1,36 @@
+{
+  "lcn_name": "paper_ready_small_n5_2",
+  "benchmark_family": "clinic_triage",
+  "title": "Clinic Triage",
+  "num_atoms": 5,
+  "num_sentences": 10,
+  "is_chain_graph": true,
+  "num_components": 4,
+  "component_sizes": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "num_families": 4,
+  "family_scope_sizes": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "max_family_scope_size": 4,
+  "width_proxy": 3,
+  "max_child_component_size": 2,
+  "max_parent_component_size": 1,
+  "max_parent_count": 2,
+  "has_compound_parent_components": false,
+  "execution_order": [
+    "component:Symptoms",
+    "component:Triage",
+    "component:TestOrder",
+    "component:Callback+FollowUp"
+  ],
+  "num_subproblems": 4,
+  "num_message_edges": 16
+}

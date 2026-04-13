@@ -1,0 +1,42 @@
+{
+  "lcn_name": "maintenance_scaling_n9_2",
+  "benchmark_family": "maintenance_escalation",
+  "title": "Maintenance Escalation",
+  "num_atoms": 9,
+  "num_sentences": 17,
+  "is_chain_graph": true,
+  "num_components": 6,
+  "component_sizes": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    2
+  ],
+  "num_families": 6,
+  "family_scope_sizes": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "max_family_scope_size": 3,
+  "width_proxy": 2,
+  "max_child_component_size": 2,
+  "max_parent_component_size": 2,
+  "max_parent_count": 1,
+  "has_compound_parent_components": true,
+  "execution_order": [
+    "component:Signal_1",
+    "component:Repair_1+Review_1",
+    "component:Signal_2",
+    "component:Repair_2+Review_2",
+    "component:Signal_3",
+    "component:Repair_3+Review_3"
+  ],
+  "num_subproblems": 6,
+  "num_message_edges": 22
+}
