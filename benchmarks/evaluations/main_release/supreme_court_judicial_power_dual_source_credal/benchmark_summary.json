@@ -1,0 +1,86 @@
+{
+  "algorithms": [
+    "ariel"
+  ],
+  "benchmark_bundle_path": "main_release/supreme_court_judicial_power_dual_source_credal",
+  "benchmark_id": "supreme_court_judicial_power_dual_source_credal",
+  "run_count": 3,
+  "runs": [
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 1,
+          "source_file": "phase3_dual_source_t180/ariel.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "main_release/supreme_court_judicial_power_dual_source_credal",
+      "benchmark_id": "supreme_court_judicial_power_dual_source_credal",
+      "copied_from_results_root": "results/phase3_dual_source_t180",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "phase3_dual_source_t180",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_dual_source_t180",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "main_release",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 0,
+          "source_file": "phase3_patched_realistic_dual_source/ariel.jsonl",
+          "status_counts": {}
+        }
+      ],
+      "benchmark_bundle_path": "main_release/supreme_court_judicial_power_dual_source_credal",
+      "benchmark_id": "supreme_court_judicial_power_dual_source_credal",
+      "copied_from_results_root": "results/phase3_patched_realistic_dual_source",
+      "inferred_from": "heuristic",
+      "nonempty_algorithm_files": 0,
+      "run_name": "phase3_patched_realistic_dual_source",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_patched_realistic_dual_source",
+      "status_counts": {},
+      "tier": "main_release",
+      "total_records": 0
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 1,
+          "source_file": "phase3_patched_realistic_dual_source_refresh/ariel.jsonl",
+          "status_counts": {
+            "timeout": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "main_release/supreme_court_judicial_power_dual_source_credal",
+      "benchmark_id": "supreme_court_judicial_power_dual_source_credal",
+      "copied_from_results_root": "results/phase3_patched_realistic_dual_source_refresh",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "phase3_patched_realistic_dual_source_refresh",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_patched_realistic_dual_source_refresh",
+      "status_counts": {
+        "timeout": 1
+      },
+      "tier": "main_release",
+      "total_records": 1
+    }
+  ],
+  "status_counts": {
+    "ok": 1,
+    "timeout": 1
+  },
+  "tier": "main_release"
+}

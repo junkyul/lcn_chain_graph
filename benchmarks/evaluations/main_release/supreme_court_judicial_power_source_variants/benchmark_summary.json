@@ -1,0 +1,39 @@
+{
+  "algorithms": [
+    "ariel"
+  ],
+  "benchmark_bundle_path": "main_release/supreme_court_judicial_power_source_variants",
+  "benchmark_id": "supreme_court_judicial_power_source_variants",
+  "run_count": 1,
+  "runs": [
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 2,
+          "source_file": "supreme_court_judicial_power_source_variants_reverify/ariel.jsonl",
+          "status_counts": {
+            "ok": 2
+          }
+        }
+      ],
+      "benchmark_bundle_path": "main_release/supreme_court_judicial_power_source_variants",
+      "benchmark_id": "supreme_court_judicial_power_source_variants",
+      "copied_from_results_root": "results/supreme_court_judicial_power_source_variants_reverify",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "supreme_court_judicial_power_source_variants_reverify",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/supreme_court_judicial_power_source_variants_reverify",
+      "status_counts": {
+        "ok": 2
+      },
+      "tier": "main_release",
+      "total_records": 2
+    }
+  ],
+  "status_counts": {
+    "ok": 2
+  },
+  "tier": "main_release"
+}

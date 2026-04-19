@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable
+from typing import Callable, cast
 
 from lcn_chain_graph.chain_graph import ChainGraph
 from lcn_chain_graph.converters import FormulaPolicy, chain_graph_to_lcn
@@ -50,12 +50,13 @@ class BenchmarkArtifactBundle:
     queries: tuple[BenchmarkQuery, ...]
     scenario_markdown: str
     instance_parameters: dict[str, object] = field(default_factory=dict)
+    benchmark_controls: dict[str, object] = field(default_factory=dict)
 
     def metadata_dict(self) -> dict[str, object]:
         atom_descriptions: dict[str, str] = {}
         if self.lcn.narrative is not None:
             atom_descriptions = dict(self.lcn.narrative.atom_descriptions)
-        return {
+        metadata = {
             "family_id": self.family_id,
             "title": self.title,
             "instance_name": self.instance_name,
@@ -67,6 +68,9 @@ class BenchmarkArtifactBundle:
             "queries": [query.to_dict() for query in self.queries],
             "atom_descriptions": atom_descriptions,
         }
+        if self.benchmark_controls:
+            metadata["benchmark_controls"] = dict(self.benchmark_controls)
+        return metadata
 
 
 @dataclass(frozen=True)
@@ -101,6 +105,7 @@ class BenchmarkSuiteSpec:
     title: str
     description: str
     instances: tuple[BenchmarkSuiteInstance, ...]
+    problem_category: dict[str, object] = field(default_factory=dict)
 
     def instantiate(self) -> tuple[BenchmarkArtifactBundle, ...]:
         bundles: list[BenchmarkArtifactBundle] = []
@@ -271,6 +276,7 @@ class BenchmarkFamilySpec:
         instance_parameters: dict[str, object],
         queries: tuple[BenchmarkQuery, ...],
         atom_descriptions: dict[str, str],
+        benchmark_controls: dict[str, object] | None = None,
     ) -> str:
         lines = [
             f"# {self.title} Benchmark",
@@ -295,6 +301,21 @@ class BenchmarkFamilySpec:
                 lines.append(f"- {key}: {value}")
         else:
             lines.append("- none")
+        if benchmark_controls:
+            lines.extend(["", "## Benchmark Controls", ""])
+            for section_key in (
+                "scope_policy",
+                "source_policy",
+                "uncertainty_policy",
+                "query_policy",
+            ):
+                section_value = benchmark_controls.get(section_key)
+                if not isinstance(section_value, dict) or not section_value:
+                    continue
+                lines.append(f"### {_benchmark_control_section_title(section_key)}")
+                lines.append("")
+                for key, value in section_value.items():
+                    lines.append(f"- {key}: {_format_benchmark_control_value(value)}")
         lines.extend(["", "## Propositions", ""])
         for atom in sorted(atom_descriptions):
             lines.append(f"- {atom}: {atom_descriptions[atom]}")
@@ -308,6 +329,43 @@ class BenchmarkFamilySpec:
             if query.description:
                 lines.append(f"  {query.description}")
         return "\n".join(lines).rstrip() + "\n"
+
+
+def _format_benchmark_control_value(value: object) -> str:
+    if isinstance(value, list):
+        return ", ".join(str(item) for item in value) if value else "none"
+    return str(value)
+
+
+def _benchmark_control_section_title(section_key: str) -> str:
+    titles = {
+        "scope_policy": "Scope Policy",
+        "source_policy": "Source Policy",
+        "uncertainty_policy": "Uncertainty Policy",
+        "query_policy": "Query Policy",
+    }
+    return titles.get(section_key, section_key.replace("_", " ").title())
+
+
+def _build_problem_category(
+    *,
+    track_id: str,
+    category_id: str,
+    title: str,
+    description: str,
+    comparison_axis: str,
+    display_order: int,
+    downstream_note: str,
+) -> dict[str, object]:
+    return {
+        "track_id": track_id,
+        "category_id": category_id,
+        "title": title,
+        "description": description,
+        "comparison_axis": comparison_axis,
+        "display_order": display_order,
+        "downstream_note": downstream_note,
+    }
 
 
 def _build_alarm_response_graph(name: str, instance_parameters: dict[str, object]) -> ChainGraph:
@@ -632,38 +690,134 @@ def _build_specialist_board_chain_instance_label(instance_parameters: dict[str, 
     return f"stages{num_stages}_board{board_size}"
 
 
+def _resolve_supreme_court_scope_and_query_parameters(
+    parameters: dict[str, object],
+) -> dict[str, object]:
+    raw_scope_profile = parameters.get("scope_profile", "full")
+    if not isinstance(raw_scope_profile, str):
+        raise ValueError("Parameter 'scope_profile' must be a string.")
+    normalized_scope_profile = raw_scope_profile.strip().lower()
+    scope_aliases = {
+        "full": "full",
+        "full_nine_justice": "full",
+        "nine_justice": "full",
+        "smoke": "smoke",
+        "reduced_smoke_three_justice": "smoke",
+        "smoke_three_justice": "smoke",
+    }
+    try:
+        scope_profile = scope_aliases[normalized_scope_profile]
+    except KeyError as exc:
+        allowed = ", ".join(sorted(scope_aliases))
+        raise ValueError(
+            f"Parameter 'scope_profile' must be one of: {allowed}."
+        ) from exc
+
+    raw_query_profile = parameters.get("query_profile", "auto")
+    if not isinstance(raw_query_profile, str):
+        raise ValueError("Parameter 'query_profile' must be a string.")
+    normalized_query_profile = raw_query_profile.strip().lower()
+    if normalized_query_profile == "auto":
+        query_profile = "full_vote_patterns" if scope_profile == "full" else "smoke_vote_patterns"
+    elif normalized_query_profile in {"full_vote_patterns", "smoke_vote_patterns"}:
+        query_profile = normalized_query_profile
+    else:
+        raise ValueError(
+            "Parameter 'query_profile' must be one of: auto, full_vote_patterns, smoke_vote_patterns."
+        )
+
+    if scope_profile == "full" and query_profile != "full_vote_patterns":
+        raise ValueError(
+            "Parameter 'query_profile' must stay 'full_vote_patterns' when 'scope_profile' is 'full'."
+        )
+    if scope_profile == "smoke" and query_profile != "smoke_vote_patterns":
+        raise ValueError(
+            "Parameter 'query_profile' must stay 'smoke_vote_patterns' when 'scope_profile' is 'smoke'."
+        )
+
+    resolved: dict[str, object] = {}
+    if scope_profile != "full":
+        resolved["scope_profile"] = scope_profile
+    if normalized_query_profile != "auto":
+        resolved["query_profile"] = query_profile
+    return resolved
+
+
 def _resolve_supreme_court_judicial_power_parameters(parameters: dict[str, object]) -> dict[str, object]:
     variant = parameters.get("variant", "bootstrap")
     if not isinstance(variant, str):
         raise ValueError("Parameter 'variant' must be a string.")
     normalized_variant = variant.lower()
-    if normalized_variant not in {"point", "bootstrap"}:
-        raise ValueError("Parameter 'variant' must be either 'point' or 'bootstrap'.")
+    if normalized_variant not in {"point", "bootstrap", "credal"}:
+        raise ValueError("Parameter 'variant' must be 'point', 'bootstrap', or 'credal'.")
     raw_parameter_source = parameters.get("parameter_source", supreme_court.HITON_PARAMETER_SOURCE)
     if raw_parameter_source is not None and not isinstance(raw_parameter_source, str):
         raise ValueError("Parameter 'parameter_source' must be a string.")
     parameter_source = supreme_court.resolve_supreme_court_parameter_source(
         raw_parameter_source
     )
-    return {
+    if normalized_variant == "credal":
+        raw_uncertainty_scale = parameters.get(
+            "uncertainty_scale",
+            supreme_court.DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
+        )
+        if isinstance(raw_uncertainty_scale, bool) or not isinstance(raw_uncertainty_scale, (int, float)):
+            raise ValueError("Parameter 'uncertainty_scale' must be a positive number.")
+        uncertainty_scale = float(raw_uncertainty_scale)
+        if uncertainty_scale <= 0.0:
+            raise ValueError("Parameter 'uncertainty_scale' must be positive.")
+    elif "uncertainty_scale" in parameters:
+        raise ValueError("Parameter 'uncertainty_scale' is only supported when variant is 'credal'.")
+    resolved: dict[str, object] = {
         "variant": normalized_variant,
         "parameter_source": parameter_source,
     }
+    if normalized_variant == "credal":
+        resolved["uncertainty_scale"] = uncertainty_scale
+    resolved.update(_resolve_supreme_court_scope_and_query_parameters(parameters))
+    return resolved
+
+
+def _format_supreme_court_uncertainty_scale_token(value: float) -> str:
+    return "s" + f"{value:.2f}".rstrip("0").rstrip(".").replace(".", "p")
 
 
 def _build_supreme_court_judicial_power_instance_label(instance_parameters: dict[str, object]) -> str:
     resolved = _resolve_supreme_court_judicial_power_parameters(instance_parameters)
     variant = str(resolved["variant"])
     parameter_source = str(resolved["parameter_source"])
-    if parameter_source == supreme_court.HITON_PARAMETER_SOURCE:
-        return variant
-    return f"{parameter_source}_{variant}"
+    name_parts: list[str] = []
+    if _effective_supreme_court_scope_profile(instance_parameters) == "smoke":
+        name_parts.append("scope_smoke")
+    if parameter_source != supreme_court.HITON_PARAMETER_SOURCE:
+        name_parts.append(parameter_source)
+    if variant == "credal":
+        uncertainty_scale = float(cast(float, resolved["uncertainty_scale"]))
+        name_parts.append(f"credal_{_format_supreme_court_uncertainty_scale_token(uncertainty_scale)}")
+    else:
+        name_parts.append(variant)
+    return "_".join(name_parts)
+
+
+def _effective_supreme_court_scope_profile(instance_parameters: dict[str, object]) -> str:
+    resolved = _resolve_supreme_court_scope_and_query_parameters(instance_parameters)
+    return str(resolved.get("scope_profile", "full"))
+
+
+def _effective_supreme_court_query_profile(instance_parameters: dict[str, object]) -> str:
+    resolved = _resolve_supreme_court_scope_and_query_parameters(instance_parameters)
+    if "query_profile" in resolved:
+        return str(resolved["query_profile"])
+    if resolved.get("scope_profile") == "smoke":
+        return "smoke_vote_patterns"
+    return "full_vote_patterns"
 
 
 def _build_supreme_court_judicial_power_queries(
     instance_parameters: dict[str, object],
 ) -> tuple[BenchmarkQuery, ...]:
-    del instance_parameters
+    if _effective_supreme_court_query_profile(instance_parameters) == "smoke_vote_patterns":
+        return _build_supreme_court_judicial_power_smoke_queries(instance_parameters)
     unanimous_liberal = supreme_court.build_supreme_court_unanimous_formula(liberal=True)
     unanimous_conservative = supreme_court.build_supreme_court_unanimous_formula(liberal=False)
     exactly_five_liberal = supreme_court.build_supreme_court_exactly_k_formula(5)
@@ -793,6 +947,118 @@ def _build_supreme_court_judicial_power_smoke_queries(
     )
 
 
+
+def _describe_supreme_court_single_source_controls(
+    instance_parameters: dict[str, object],
+    queries: tuple[BenchmarkQuery, ...],
+    *,
+    justice_codes: tuple[str, ...] | None = None,
+) -> dict[str, object]:
+    resolved = _resolve_supreme_court_judicial_power_parameters(instance_parameters)
+    justices = supreme_court.resolve_supreme_court_justices(justice_codes)
+    resolved_codes = [justice.code for justice in justices]
+    scope_mode = (
+        "full_nine_justice"
+        if len(justices) == len(supreme_court.SUPREME_COURT_JUSTICES)
+        else "reduced_smoke_three_justice"
+    )
+    variant = str(resolved["variant"])
+    parameter_source = str(resolved["parameter_source"])
+    query_profile = _effective_supreme_court_query_profile(resolved)
+    scope_profile = "full" if scope_mode == "full_nine_justice" else "smoke"
+    representation_map = {
+        "point": "point_estimate",
+        "bootstrap": "bootstrap_interval",
+        "credal": "single_source_credal_interval",
+    }
+    uncertainty_policy: dict[str, object] = {
+        "representation": representation_map[variant],
+        "variant": variant,
+    }
+    if variant == "credal":
+        uncertainty_policy.update(
+            {
+                "construction": "fit_centered_quantile_inflation",
+                "uncertainty_scale": float(cast(float, resolved["uncertainty_scale"])),
+                "reference_interval": "single_source_bootstrap_quantiles",
+            }
+        )
+    return {
+        "scope_policy": {
+            "scope_mode": scope_mode,
+            "scope_profile": scope_profile,
+            "justice_count": len(justices),
+            "justice_codes": resolved_codes,
+            "issue_atom": supreme_court.ISSUE_ATOM,
+        },
+        "source_policy": {
+            "source_mode": "single_source",
+            "parameter_source": parameter_source,
+            "graph_policy": "requested_source_track",
+            "verification_snapshot_required": True,
+        },
+        "uncertainty_policy": uncertainty_policy,
+        "query_policy": {
+            "query_family": query_profile,
+            "query_scope": scope_mode,
+            "query_count": len(queries),
+            "complexity_label": (
+                "unanimous_and_exactly_k_vote_patterns"
+                if query_profile == "full_vote_patterns"
+                else "reduced_unanimous_and_exactly_k_vote_patterns"
+            ),
+            "max_formula_atoms": len(justices),
+        },
+    }
+
+
+def _describe_supreme_court_dual_source_controls(
+    instance_parameters: dict[str, object],
+    queries: tuple[BenchmarkQuery, ...],
+    *,
+    justice_codes: tuple[str, ...] | None = None,
+) -> dict[str, object]:
+    justices = supreme_court.resolve_supreme_court_justices(justice_codes)
+    scope_mode = (
+        "full_nine_justice"
+        if len(justices) == len(supreme_court.SUPREME_COURT_JUSTICES)
+        else "reduced_smoke_three_justice"
+    )
+    query_profile = _effective_supreme_court_query_profile(instance_parameters)
+    scope_profile = "full" if scope_mode == "full_nine_justice" else "smoke"
+    return {
+        "scope_policy": {
+            "scope_mode": scope_mode,
+            "scope_profile": scope_profile,
+            "justice_count": len(justices),
+            "justice_codes": [justice.code for justice in justices],
+            "issue_atom": supreme_court.ISSUE_ATOM,
+        },
+        "source_policy": {
+            "source_mode": "dual_source",
+            "parameter_sources": list(cast(list[str], instance_parameters["parameter_sources"])),
+            "graph_policy": str(instance_parameters["graph_policy"]),
+            "verification_snapshot_required": True,
+        },
+        "uncertainty_policy": {
+            "representation": "pooled_bootstrap_interval",
+            "interval_policy": str(instance_parameters["interval_policy"]),
+        },
+        "query_policy": {
+            "query_family": query_profile,
+            "query_scope": scope_mode,
+            "query_count": len(queries),
+            "complexity_label": (
+                "unanimous_and_exactly_k_vote_patterns"
+                if query_profile == "full_vote_patterns"
+                else "reduced_unanimous_and_exactly_k_vote_patterns"
+            ),
+            "max_formula_atoms": len(justices),
+        },
+    }
+
+
+
 def _resolve_supreme_court_dual_source_credal_parameters(
     parameters: dict[str, object],
 ) -> dict[str, object]:
@@ -801,7 +1067,11 @@ def _resolve_supreme_court_dual_source_credal_parameters(
         "interval_policy": "pooled_bootstrap_quantiles",
         "parameter_sources": list(supreme_court.DUAL_SOURCE_PARAMETER_SOURCES),
     }
-    unsupported = sorted(key for key in parameters if key not in {*fixed_parameters, "batch_index"})
+    unsupported = sorted(
+        key
+        for key in parameters
+        if key not in {*fixed_parameters, "batch_index", "scope_profile", "query_profile"}
+    )
     if unsupported:
         raise ValueError(
             "The dual-source Supreme Court credal family uses a fixed source policy and does not accept "
@@ -815,6 +1085,7 @@ def _resolve_supreme_court_dual_source_credal_parameters(
                 f"allow overriding {key}: expected {expected_value!r}, received {actual_value!r}."
             )
     resolved = dict(fixed_parameters)
+    resolved.update(_resolve_supreme_court_scope_and_query_parameters(parameters))
     if "batch_index" in parameters:
         resolved["batch_index"] = parameters["batch_index"]
     return resolved
@@ -823,8 +1094,11 @@ def _resolve_supreme_court_dual_source_credal_parameters(
 def _build_supreme_court_dual_source_credal_instance_label(
     instance_parameters: dict[str, object],
 ) -> str:
-    del instance_parameters
-    return "pooled"
+    name_parts: list[str] = []
+    if _effective_supreme_court_scope_profile(instance_parameters) == "smoke":
+        name_parts.append("scope_smoke")
+    name_parts.append("pooled")
+    return "_".join(name_parts)
 
 
 def _build_supreme_court_bundle(
@@ -836,13 +1110,19 @@ def _build_supreme_court_bundle(
     justice_codes: tuple[str, ...] | None = None,
 ) -> BenchmarkArtifactBundle:
     resolved_parameters = _resolve_supreme_court_judicial_power_parameters(instance_parameters)
+    effective_justice_codes = justice_codes
+    if effective_justice_codes is None and resolved_parameters.get("scope_profile") == "smoke":
+        effective_justice_codes = supreme_court.SMOKE_TEST_JUSTICE_CODES
+    supreme_court.ensure_verified_supreme_court_source_snapshot(
+        parameter_source=str(resolved_parameters["parameter_source"])
+    )
     artifacts = supreme_court.load_supreme_court_judicial_power_artifacts(
         parameter_source=str(resolved_parameters["parameter_source"])
     )
     graph = supreme_court.build_supreme_court_chain_graph(
         instance_name,
         artifacts,
-        justice_codes=justice_codes,
+        justice_codes=effective_justice_codes,
     )
     atom_descriptions = {node: graph.node_descriptions.get(node, "") for node in graph.nodes()}
     narrative = NarrativeSpec(
@@ -856,11 +1136,25 @@ def _build_supreme_court_bundle(
         variant=str(resolved_parameters["variant"]),
         artifacts=artifacts,
         narrative=narrative,
-        justice_codes=justice_codes,
+        uncertainty_scale=float(
+            cast(
+                float,
+                resolved_parameters.get(
+                    "uncertainty_scale",
+                    supreme_court.DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
+                ),
+            )
+        ),
+        justice_codes=effective_justice_codes,
     )
     decomposition = LCNDecomposition.from_lcn(lcn)
     skeleton = InferenceSkeletonBuilder.from_decomposition(decomposition)
     queries = family.build_queries(instance_parameters)
+    benchmark_controls = _describe_supreme_court_single_source_controls(
+        resolved_parameters,
+        queries,
+        justice_codes=effective_justice_codes,
+    )
     return BenchmarkArtifactBundle(
         family_id=family.family_id,
         title=family.title,
@@ -879,8 +1173,10 @@ def _build_supreme_court_bundle(
             instance_parameters,
             queries,
             atom_descriptions,
+            benchmark_controls=benchmark_controls,
         ),
         instance_parameters=instance_parameters,
+        benchmark_controls=benchmark_controls,
     )
 
 
@@ -890,10 +1186,18 @@ def _build_supreme_court_dual_source_credal_bundle(
     seed: int,
     instance_parameters: dict[str, object],
 ) -> BenchmarkArtifactBundle:
+    effective_justice_codes: tuple[str, ...] | None = None
+    if _effective_supreme_court_scope_profile(instance_parameters) == "smoke":
+        effective_justice_codes = supreme_court.SMOKE_TEST_JUSTICE_CODES
+    for parameter_source in supreme_court.DUAL_SOURCE_PARAMETER_SOURCES:
+        supreme_court.ensure_verified_supreme_court_source_snapshot(
+            parameter_source=parameter_source
+        )
     artifacts_sources = supreme_court.load_supreme_court_dual_source_judicial_power_artifacts()
     graph = supreme_court.build_supreme_court_dual_source_chain_graph(
         instance_name,
         artifacts_sources,
+        justice_codes=effective_justice_codes,
     )
     atom_descriptions = {node: graph.node_descriptions.get(node, "") for node in graph.nodes()}
     narrative = NarrativeSpec(
@@ -906,10 +1210,16 @@ def _build_supreme_court_dual_source_credal_bundle(
         name=instance_name,
         artifacts_sources=artifacts_sources,
         narrative=narrative,
+        justice_codes=effective_justice_codes,
     )
     decomposition = LCNDecomposition.from_lcn(lcn)
     skeleton = InferenceSkeletonBuilder.from_decomposition(decomposition)
     queries = family.build_queries(instance_parameters)
+    benchmark_controls = _describe_supreme_court_dual_source_controls(
+        instance_parameters,
+        queries,
+        justice_codes=effective_justice_codes,
+    )
     return BenchmarkArtifactBundle(
         family_id=family.family_id,
         title=family.title,
@@ -928,8 +1238,10 @@ def _build_supreme_court_dual_source_credal_bundle(
             instance_parameters,
             queries,
             atom_descriptions,
+            benchmark_controls=benchmark_controls,
         ),
         instance_parameters=instance_parameters,
+        benchmark_controls=benchmark_controls,
     )
 
 
@@ -1279,18 +1591,128 @@ _BENCHMARK_SUITES: dict[str, BenchmarkSuiteSpec] = {
         title="Supreme Court Judicial Power Source Variants",
         description=(
             "A two-instance suite that holds the query set fixed while comparing the executed HITON source"
-            " against a paper-aligned XMRF-style re-estimation for the judicial-power benchmark."
+            " against a paper-aligned XMRF-style re-estimation through aligned single-source credal"
+            " releases for the judicial-power benchmark."
         ),
         instances=(
             BenchmarkSuiteInstance(
                 family_id="supreme_court_judicial_power",
                 seed=0,
-                instance_parameters={"variant": "point", "parameter_source": "hiton"},
+                instance_parameters={
+                    "variant": "credal",
+                    "parameter_source": "hiton",
+                    "uncertainty_scale": supreme_court.DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
+                },
             ),
             BenchmarkSuiteInstance(
                 family_id="supreme_court_judicial_power",
                 seed=0,
-                instance_parameters={"variant": "point", "parameter_source": "xmrf"},
+                instance_parameters={
+                    "variant": "credal",
+                    "parameter_source": "xmrf",
+                    "uncertainty_scale": supreme_court.DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
+                },
+            ),
+        ),
+        problem_category=_build_problem_category(
+            track_id="supreme_court_comparison_track",
+            category_id="source_comparison",
+            title="Source Comparison",
+            description=(
+                "Keep the logical judicial-power benchmark fixed and compare the HITON and XMRF source tracks"
+                " through aligned single-source credal releases."
+            ),
+            comparison_axis="source_policy",
+            display_order=1,
+            downstream_note=(
+                "Both single-source credal instances keep the lightweight 369-sentence single-source structure,"
+                " remain export-valid and compatibility-clean against the patched downstream path, and are"
+                " suitable for direct solver handoff through the exported manifest."
+            ),
+        ),
+    ),
+    "supreme_court_judicial_power_release_comparison": BenchmarkSuiteSpec(
+        suite_id="supreme_court_judicial_power_release_comparison",
+        title="Supreme Court Judicial Power Release Comparison",
+        description=(
+            "A three-instance suite that keeps the logical judicial-power benchmark fixed while comparing"
+            " a single-source fit-centered credal release, a single-source bootstrap-interval release,"
+            " and the dual-source pooled credal release."
+        ),
+        instances=(
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power",
+                seed=0,
+                instance_parameters={
+                    "variant": "credal",
+                    "parameter_source": "hiton",
+                    "uncertainty_scale": supreme_court.DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
+                },
+            ),
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power",
+                seed=0,
+                instance_parameters={"variant": "bootstrap", "parameter_source": "hiton"},
+            ),
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power_dual_source_credal",
+                seed=0,
+            ),
+        ),
+        problem_category=_build_problem_category(
+            track_id="supreme_court_comparison_track",
+            category_id="release_comparison",
+            title="Release Comparison",
+            description=(
+                "Keep the source track fixed and compare a single-source fit-centered credal release, a"
+                " single-source bootstrap interval release, and the pooled dual-source credal release."
+            ),
+            comparison_axis="release_policy",
+            display_order=2,
+            downstream_note=(
+                "The two single-source interval-valued releases remain export-valid and compatibility-clean on"
+                " the patched downstream path; the pooled dual-source credal instance is still the current"
+                " heavy Ariel runtime boundary."
+            ),
+        ),
+    ),
+    "supreme_court_judicial_power_credal_source_comparison": BenchmarkSuiteSpec(
+        suite_id="supreme_court_judicial_power_credal_source_comparison",
+        title="Supreme Court Judicial Power Credal Source Comparison",
+        description=(
+            "A three-instance suite that keeps the logical benchmark and query set fixed while comparing"
+            " HITON bootstrap intervals, XMRF bootstrap intervals, and the pooled dual-source credal"
+            " release."
+        ),
+        instances=(
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power",
+                seed=0,
+                instance_parameters={"variant": "bootstrap", "parameter_source": "hiton"},
+            ),
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power",
+                seed=0,
+                instance_parameters={"variant": "bootstrap", "parameter_source": "xmrf"},
+            ),
+            BenchmarkSuiteInstance(
+                family_id="supreme_court_judicial_power_dual_source_credal",
+                seed=0,
+            ),
+        ),
+        problem_category=_build_problem_category(
+            track_id="supreme_court_comparison_track",
+            category_id="credal_source_comparison",
+            title="Credal Source Comparison",
+            description=(
+                "Keep the logical benchmark fixed and compare HITON bootstrap intervals, XMRF bootstrap"
+                " intervals, and the pooled dual-source credal release."
+            ),
+            comparison_axis="uncertainty_and_source_policy",
+            display_order=3,
+            downstream_note=(
+                "The single-source bootstrap instances are solver-ready through the exported manifest; the pooled"
+                " dual-source credal instance remains the known post-LMC heavy Ariel runtime boundary."
             ),
         ),
     ),

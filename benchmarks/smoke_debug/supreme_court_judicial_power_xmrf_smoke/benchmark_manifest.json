@@ -1,0 +1,127 @@
+{
+  "export_format": {
+    "name": "lcn_solver_benchmark_bundle",
+    "version": 1,
+    "portable": true
+  },
+  "benchmark_name": "supreme_court_judicial_power_xmrf_smoke",
+  "benchmark_root": ".",
+  "lcn_input_dir": "lcn",
+  "experiment_input_dir": "benchmarks/supreme_court_judicial_power_xmrf_smoke",
+  "recommended_run_experiment": {
+    "input_dir": "benchmarks/supreme_court_judicial_power_xmrf_smoke",
+    "benchmark": "supreme_court_judicial_power_xmrf_smoke",
+    "algorithms": [
+      "ariel"
+    ]
+  },
+  "downstream_algorithm_guidance": {
+    "recommended_algorithms": [
+      "ariel"
+    ],
+    "unsupported_algorithms": [
+      "ibp",
+      "ccte",
+      "ccte_e",
+      "approxlp"
+    ],
+    "has_compound_parent_components": false,
+    "max_parent_component_size": 1,
+    "notes": [
+      "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+    ]
+  },
+  "entry_points": {
+    "portable_runner": {
+      "path": "run_benchmark.py",
+      "kind": "python_script",
+      "supported_algorithms": [
+        "ariel",
+        "ibp",
+        "ccte",
+        "ccte_e",
+        "approxlp"
+      ],
+      "default_algorithms": [
+        "ariel"
+      ],
+      "uses_manifest": true,
+      "requires_lcn_source_root": true
+    }
+  },
+  "documentation": {
+    "shared_readme": "README.md"
+  },
+  "instance_count": 1,
+  "family_ids": [
+    "supreme_court_judicial_power_smoke"
+  ],
+  "instances": [
+    {
+      "index": 1,
+      "lcn_file_name": "supreme_court_judicial_power_xmrf_smoke_n4_1.lcn",
+      "lcn_relative_path": "lcn/supreme_court_judicial_power_xmrf_smoke_n4_1.lcn",
+      "experiment_lcn_relative_path": "benchmarks/supreme_court_judicial_power_xmrf_smoke/supreme_court_judicial_power_xmrf_smoke_n4_1.lcn",
+      "metadata_relative_path": "metadata/supreme_court_judicial_power_xmrf_smoke_n4_1.metadata.json",
+      "structural_report_relative_path": "reports/supreme_court_judicial_power_xmrf_smoke_n4_1.structural_report.json",
+      "scenario_relative_path": "scenarios/supreme_court_judicial_power_xmrf_smoke_n4_1.scenario.md",
+      "source_instance_name": "supreme_court_judicial_power_smoke_xmrf_point_seed0000",
+      "source_family_id": "supreme_court_judicial_power_smoke",
+      "num_atoms": 4,
+      "num_sentences": 25,
+      "instance_parameters": {
+        "variant": "point",
+        "parameter_source": "xmrf"
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      },
+      "benchmark_controls": {
+        "scope_policy": {
+          "scope_mode": "reduced_smoke_three_justice",
+          "scope_profile": "smoke",
+          "justice_count": 3,
+          "justice_codes": [
+            "WHRehnquist",
+            "AMKennedy",
+            "CThomas"
+          ],
+          "issue_atom": "issue_judicial_power"
+        },
+        "source_policy": {
+          "source_mode": "single_source",
+          "parameter_source": "xmrf",
+          "graph_policy": "requested_source_track",
+          "verification_snapshot_required": true
+        },
+        "uncertainty_policy": {
+          "representation": "point_estimate",
+          "variant": "point"
+        },
+        "query_policy": {
+          "query_family": "full_vote_patterns",
+          "query_scope": "reduced_smoke_three_justice",
+          "query_count": 8,
+          "complexity_label": "unanimous_and_exactly_k_vote_patterns",
+          "max_formula_atoms": 3
+        }
+      }
+    }
+  ],
+  "suite_id": "supreme_court_judicial_power_xmrf_smoke",
+  "suite_title": "Supreme Court Judicial Power XMRF Smoke",
+  "suite_description": "A one-instance reduced smoke suite that keeps the existing three-justice sanity-check slice but swaps its parameter source to the paper-aligned XMRF re-estimation path."
+}

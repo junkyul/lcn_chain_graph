@@ -1,0 +1,30 @@
+{
+  "lcn_name": "supreme_court_judicial_power_release_comparison_n10_3",
+  "benchmark_family": "supreme_court_judicial_power_dual_source_credal",
+  "title": "Supreme Court Judicial Power Dual-Source Credal",
+  "num_atoms": 10,
+  "num_sentences": 1009,
+  "is_chain_graph": true,
+  "num_components": 2,
+  "component_sizes": [
+    1,
+    9
+  ],
+  "num_families": 2,
+  "family_scope_sizes": [
+    1,
+    10
+  ],
+  "max_family_scope_size": 10,
+  "width_proxy": 9,
+  "max_child_component_size": 9,
+  "max_parent_component_size": 1,
+  "max_parent_count": 1,
+  "has_compound_parent_components": false,
+  "execution_order": [
+    "component:issue_judicial_power",
+    "component:lib_breyer+lib_ginsburg+lib_kennedy+lib_oconnor+lib_rehnquist+lib_scalia+lib_souter+lib_stevens+lib_thomas"
+  ],
+  "num_subproblems": 2,
+  "num_message_edges": 6
+}

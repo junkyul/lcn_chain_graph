@@ -71,7 +71,7 @@ def build_suite_manifest(
     bundles: tuple[BenchmarkArtifactBundle, ...],
     instance_dirs: tuple[Path, ...],
 ) -> dict[str, object]:
-    return {
+    manifest: dict[str, object] = {
         "suite_id": suite.suite_id,
         "title": suite.title,
         "description": suite.description,
@@ -79,6 +79,9 @@ def build_suite_manifest(
         "instance_directories": [str(path) for path in instance_dirs],
         "instances": [bundle.metadata_dict() for bundle in bundles],
     }
+    if suite.problem_category:
+        manifest["problem_category"] = dict(suite.problem_category)
+    return manifest
 
 
 def export_benchmark_suite(suite: BenchmarkSuiteSpec, output_root: str | Path) -> Path:

@@ -1,0 +1,132 @@
+{
+  "export_format": {
+    "name": "lcn_solver_benchmark_bundle",
+    "version": 1,
+    "portable": true
+  },
+  "benchmark_name": "paper_scaling_directions",
+  "benchmark_root": ".",
+  "lcn_input_dir": "lcn",
+  "experiment_input_dir": "benchmarks/paper_scaling_directions",
+  "recommended_run_experiment": {
+    "input_dir": "benchmarks/paper_scaling_directions",
+    "benchmark": "paper_scaling_directions",
+    "algorithms": [
+      "ariel"
+    ]
+  },
+  "downstream_algorithm_guidance": {
+    "recommended_algorithms": [
+      "ariel"
+    ],
+    "unsupported_algorithms": [
+      "ibp",
+      "ccte",
+      "ccte_e",
+      "approxlp"
+    ],
+    "has_compound_parent_components": true,
+    "max_parent_component_size": 5,
+    "notes": [
+      "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+      "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+    ]
+  },
+  "entry_points": {
+    "portable_runner": {
+      "path": "run_benchmark.py",
+      "kind": "python_script",
+      "supported_algorithms": [
+        "ariel",
+        "ibp",
+        "ccte",
+        "ccte_e",
+        "approxlp"
+      ],
+      "default_algorithms": [
+        "ariel"
+      ],
+      "uses_manifest": true,
+      "requires_lcn_source_root": true
+    }
+  },
+  "documentation": {
+    "shared_readme": "README.md"
+  },
+  "instance_count": 2,
+  "family_ids": [
+    "wildfire_evacuation_chain",
+    "specialist_board_chain"
+  ],
+  "instances": [
+    {
+      "index": 1,
+      "lcn_file_name": "paper_scaling_directions_n40_1.lcn",
+      "lcn_relative_path": "lcn/paper_scaling_directions_n40_1.lcn",
+      "experiment_lcn_relative_path": "benchmarks/paper_scaling_directions/paper_scaling_directions_n40_1.lcn",
+      "metadata_relative_path": "metadata/paper_scaling_directions_n40_1.metadata.json",
+      "structural_report_relative_path": "reports/paper_scaling_directions_n40_1.structural_report.json",
+      "scenario_relative_path": "scenarios/paper_scaling_directions_n40_1.scenario.md",
+      "source_instance_name": "wildfire_evacuation_chain_zones10_seed0074",
+      "source_family_id": "wildfire_evacuation_chain",
+      "num_atoms": 40,
+      "num_sentences": 79,
+      "instance_parameters": {
+        "num_zones": 10
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": false,
+        "max_parent_component_size": 1,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph."
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "lcn_file_name": "paper_scaling_directions_n35_2.lcn",
+      "lcn_relative_path": "lcn/paper_scaling_directions_n35_2.lcn",
+      "experiment_lcn_relative_path": "benchmarks/paper_scaling_directions/paper_scaling_directions_n35_2.lcn",
+      "metadata_relative_path": "metadata/paper_scaling_directions_n35_2.metadata.json",
+      "structural_report_relative_path": "reports/paper_scaling_directions_n35_2.structural_report.json",
+      "scenario_relative_path": "scenarios/paper_scaling_directions_n35_2.scenario.md",
+      "source_instance_name": "specialist_board_chain_stages5_board5_seed0075",
+      "source_family_id": "specialist_board_chain",
+      "num_atoms": 35,
+      "num_sentences": 54,
+      "instance_parameters": {
+        "num_stages": 5,
+        "board_size": 5
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": true,
+        "max_parent_component_size": 5,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+          "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+        ]
+      }
+    }
+  ],
+  "suite_id": "paper_scaling_directions",
+  "suite_title": "Paper Scaling Directions",
+  "suite_description": "A paper-oriented suite that contrasts bounded-width wildfire scaling against width-growing specialist-board scaling."
+}

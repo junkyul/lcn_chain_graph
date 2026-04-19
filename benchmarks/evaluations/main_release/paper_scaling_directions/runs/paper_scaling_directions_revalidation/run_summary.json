@@ -1,0 +1,31 @@
+{
+  "algorithm_count": 2,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 2,
+      "source_file": "paper_scaling_directions_revalidation/ariel.jsonl",
+      "status_counts": {
+        "ok": 2
+      }
+    },
+    {
+      "algorithm": "ibp",
+      "entry_count": 0,
+      "source_file": "paper_scaling_directions_revalidation/ibp.jsonl",
+      "status_counts": {}
+    }
+  ],
+  "benchmark_bundle_path": "main_release/paper_scaling_directions",
+  "benchmark_id": "paper_scaling_directions",
+  "copied_from_results_root": "results/paper_scaling_directions_revalidation",
+  "inferred_from": "graph_type",
+  "nonempty_algorithm_files": 1,
+  "run_name": "paper_scaling_directions_revalidation",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/paper_scaling_directions_revalidation",
+  "status_counts": {
+    "ok": 2
+  },
+  "tier": "main_release",
+  "total_records": 2
+}

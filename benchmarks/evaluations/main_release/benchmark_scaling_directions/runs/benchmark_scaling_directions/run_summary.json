@@ -1,0 +1,31 @@
+{
+  "algorithm_count": 2,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 4,
+      "source_file": "benchmark_scaling_directions/ariel.jsonl",
+      "status_counts": {
+        "ok": 4
+      }
+    },
+    {
+      "algorithm": "ibp",
+      "entry_count": 0,
+      "source_file": "benchmark_scaling_directions/ibp.jsonl",
+      "status_counts": {}
+    }
+  ],
+  "benchmark_bundle_path": "main_release/benchmark_scaling_directions",
+  "benchmark_id": "benchmark_scaling_directions",
+  "copied_from_results_root": "results/benchmark_scaling_directions",
+  "inferred_from": "graph_type",
+  "nonempty_algorithm_files": 1,
+  "run_name": "benchmark_scaling_directions",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/benchmark_scaling_directions",
+  "status_counts": {
+    "ok": 4
+  },
+  "tier": "main_release",
+  "total_records": 4
+}

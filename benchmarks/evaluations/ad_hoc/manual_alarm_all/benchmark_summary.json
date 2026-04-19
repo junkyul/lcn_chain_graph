@@ -1,0 +1,39 @@
+{
+  "algorithms": [
+    "approxlp"
+  ],
+  "benchmark_bundle_path": null,
+  "benchmark_id": "manual_alarm_all",
+  "run_count": 1,
+  "runs": [
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "approxlp",
+          "entry_count": 1,
+          "source_file": "manual_alarm_all/approxlp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": null,
+      "benchmark_id": "manual_alarm_all",
+      "copied_from_results_root": "results/manual_alarm_all",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "manual_alarm_all",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/manual_alarm_all",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "ad_hoc",
+      "total_records": 1
+    }
+  ],
+  "status_counts": {
+    "ok": 1
+  },
+  "tier": "ad_hoc"
+}

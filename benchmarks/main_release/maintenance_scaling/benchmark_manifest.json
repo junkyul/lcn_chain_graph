@@ -1,0 +1,164 @@
+{
+  "export_format": {
+    "name": "lcn_solver_benchmark_bundle",
+    "version": 1,
+    "portable": true
+  },
+  "benchmark_name": "maintenance_scaling",
+  "benchmark_root": ".",
+  "lcn_input_dir": "lcn",
+  "experiment_input_dir": "benchmarks/maintenance_scaling",
+  "recommended_run_experiment": {
+    "input_dir": "benchmarks/maintenance_scaling",
+    "benchmark": "maintenance_scaling",
+    "algorithms": [
+      "ariel"
+    ]
+  },
+  "downstream_algorithm_guidance": {
+    "recommended_algorithms": [
+      "ariel"
+    ],
+    "unsupported_algorithms": [
+      "ibp",
+      "ccte",
+      "ccte_e",
+      "approxlp"
+    ],
+    "has_compound_parent_components": true,
+    "max_parent_component_size": 2,
+    "notes": [
+      "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+      "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+    ]
+  },
+  "entry_points": {
+    "portable_runner": {
+      "path": "run_benchmark.py",
+      "kind": "python_script",
+      "supported_algorithms": [
+        "ariel",
+        "ibp",
+        "ccte",
+        "ccte_e",
+        "approxlp"
+      ],
+      "default_algorithms": [
+        "ariel"
+      ],
+      "uses_manifest": true,
+      "requires_lcn_source_root": true
+    }
+  },
+  "documentation": {
+    "shared_readme": "README.md"
+  },
+  "instance_count": 3,
+  "family_ids": [
+    "maintenance_escalation"
+  ],
+  "instances": [
+    {
+      "index": 1,
+      "lcn_file_name": "maintenance_scaling_n6_1.lcn",
+      "lcn_relative_path": "lcn/maintenance_scaling_n6_1.lcn",
+      "experiment_lcn_relative_path": "benchmarks/maintenance_scaling/maintenance_scaling_n6_1.lcn",
+      "metadata_relative_path": "metadata/maintenance_scaling_n6_1.metadata.json",
+      "structural_report_relative_path": "reports/maintenance_scaling_n6_1.structural_report.json",
+      "scenario_relative_path": "scenarios/maintenance_scaling_n6_1.scenario.md",
+      "source_instance_name": "maintenance_escalation_stages2_seed0064",
+      "source_family_id": "maintenance_escalation",
+      "num_atoms": 6,
+      "num_sentences": 11,
+      "instance_parameters": {
+        "num_stages": 2
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": true,
+        "max_parent_component_size": 2,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+          "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "lcn_file_name": "maintenance_scaling_n9_2.lcn",
+      "lcn_relative_path": "lcn/maintenance_scaling_n9_2.lcn",
+      "experiment_lcn_relative_path": "benchmarks/maintenance_scaling/maintenance_scaling_n9_2.lcn",
+      "metadata_relative_path": "metadata/maintenance_scaling_n9_2.metadata.json",
+      "structural_report_relative_path": "reports/maintenance_scaling_n9_2.structural_report.json",
+      "scenario_relative_path": "scenarios/maintenance_scaling_n9_2.scenario.md",
+      "source_instance_name": "maintenance_escalation_stages3_seed0064",
+      "source_family_id": "maintenance_escalation",
+      "num_atoms": 9,
+      "num_sentences": 17,
+      "instance_parameters": {
+        "num_stages": 3
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": true,
+        "max_parent_component_size": 2,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+          "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "lcn_file_name": "maintenance_scaling_n12_3.lcn",
+      "lcn_relative_path": "lcn/maintenance_scaling_n12_3.lcn",
+      "experiment_lcn_relative_path": "benchmarks/maintenance_scaling/maintenance_scaling_n12_3.lcn",
+      "metadata_relative_path": "metadata/maintenance_scaling_n12_3.metadata.json",
+      "structural_report_relative_path": "reports/maintenance_scaling_n12_3.structural_report.json",
+      "scenario_relative_path": "scenarios/maintenance_scaling_n12_3.scenario.md",
+      "source_instance_name": "maintenance_escalation_stages4_seed0064",
+      "source_family_id": "maintenance_escalation",
+      "num_atoms": 12,
+      "num_sentences": 23,
+      "instance_parameters": {
+        "num_stages": 4
+      },
+      "downstream_algorithm_guidance": {
+        "recommended_algorithms": [
+          "ariel"
+        ],
+        "unsupported_algorithms": [
+          "ibp",
+          "ccte",
+          "ccte_e",
+          "approxlp"
+        ],
+        "has_compound_parent_components": true,
+        "max_parent_component_size": 2,
+        "notes": [
+          "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+          "Full downstream approximate reruns on compound-parent exports are not yet clean; the latest paper_scaling_directions validation hit an IBP/lrs overflow after Ariel succeeded. Keep non-Ariel algorithms as explicit validation overrides only."
+        ]
+      }
+    }
+  ],
+  "suite_id": "maintenance_scaling",
+  "suite_title": "Maintenance Scaling Suite",
+  "suite_description": "A parametric suite that holds the benchmark narrative fixed while increasing the number of maintenance escalation stages."
+}

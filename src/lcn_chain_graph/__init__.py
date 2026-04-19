@@ -36,6 +36,7 @@ from lcn_chain_graph.lcn import LCNModel
 from lcn_chain_graph.parameterization import IntervalParameterizer
 from lcn_chain_graph.problem_verifier import build_problem_verification_report
 from lcn_chain_graph.reports import build_structural_report
+from lcn_chain_graph.supreme_court import build_supreme_court_source_verification_report
 
 __all__ = [
     "BenchmarkArtifactBundle",
@@ -59,6 +60,7 @@ __all__ = [
     "LCNModel",
     "build_dry_run_execution_hook",
     "build_python_callable_execution_hook",
+    "build_supreme_court_source_verification_report",
     "build_truth_table_execution_hook",
     "export_bundles_to_lcn_benchmark_layout",
     "InferenceSkeletonBuilder",

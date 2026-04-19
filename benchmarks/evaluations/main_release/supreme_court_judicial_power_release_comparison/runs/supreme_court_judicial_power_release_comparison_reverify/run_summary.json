@@ -1,0 +1,27 @@
+{
+  "algorithm_count": 1,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 3,
+      "source_file": "supreme_court_judicial_power_release_comparison_reverify/ariel.jsonl",
+      "status_counts": {
+        "ok": 2,
+        "timeout": 1
+      }
+    }
+  ],
+  "benchmark_bundle_path": "main_release/supreme_court_judicial_power_release_comparison",
+  "benchmark_id": "supreme_court_judicial_power_release_comparison",
+  "copied_from_results_root": "results/supreme_court_judicial_power_release_comparison_reverify",
+  "inferred_from": "graph_type",
+  "nonempty_algorithm_files": 1,
+  "run_name": "supreme_court_judicial_power_release_comparison_reverify",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/supreme_court_judicial_power_release_comparison_reverify",
+  "status_counts": {
+    "ok": 2,
+    "timeout": 1
+  },
+  "tier": "main_release",
+  "total_records": 3
+}

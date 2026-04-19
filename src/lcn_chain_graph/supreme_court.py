@@ -8,6 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
+import shlex
 import subprocess
 from typing import Any, Iterable, Sequence
 
@@ -22,7 +23,21 @@ ISSUE_PRIOR = 133.0 / 893.0
 SMOKE_TEST_JUSTICE_CODES = ("WHRehnquist", "AMKennedy", "CThomas")
 HITON_PARAMETER_SOURCE = "hiton"
 XMRF_PARAMETER_SOURCE = "xmrf"
+DEFAULT_SINGLE_SOURCE_CREDAL_SCALE = 1.25
 JUDICIAL_POWER_ISSUE_ID = 9
+EXPECTED_SUPREME_COURT_CASE_COUNT = 893
+PUBLISHED_FOCUS_ISSUE_COUNTS = {
+    1: 231,
+    2: 161,
+    8: 145,
+    9: 133,
+}
+FOCUS_ISSUE_LABELS = {
+    1: "criminal_procedure",
+    2: "civil_rights",
+    8: "economic_activity",
+    9: "judicial_power",
+}
 DEFAULT_XMRF_BOOTSTRAP_COUNT = 500
 DEFAULT_XMRF_EBIC_GAMMA = 0.5
 _XMRF_SOURCE_ALIASES = {
@@ -211,6 +226,242 @@ def resolve_supreme_court_xmrf_artifact_dir(artifact_dir: str | Path | None = No
     return Path(__file__).resolve().parents[2] / "artifacts" / "generated" / "supreme_court_sources" / "xmrf"
 
 
+def resolve_supreme_court_verification_dir(verification_dir: str | Path | None = None) -> Path:
+    if verification_dir is not None:
+        return Path(verification_dir)
+
+    env_value = os.environ.get("LCN_CHAIN_GRAPH_SUPREME_COURT_VERIFICATION_DIR")
+    if env_value:
+        return Path(env_value)
+
+    return Path(__file__).resolve().parents[2] / "artifacts" / "generated" / "supreme_court_sources" / "verification"
+
+
+def resolve_supreme_court_source_verification_snapshot_path(
+    parameter_source: str | None = None,
+    *,
+    verification_dir: str | Path | None = None,
+) -> Path:
+    resolved_source = resolve_supreme_court_parameter_source(parameter_source)
+    return resolve_supreme_court_verification_dir(verification_dir) / f"{resolved_source}_source_verification.json"
+
+
+def build_supreme_court_source_gate_report(
+    data_dir: str | Path | None = None,
+    *,
+    parameter_source: str | None = None,
+    artifact_dir: str | Path | None = None,
+    verification_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    resolved_source = resolve_supreme_court_parameter_source(parameter_source)
+    resolved_data_dir = resolve_supreme_court_data_dir(data_dir)
+    resolved_artifact_dir = (
+        resolve_supreme_court_xmrf_artifact_dir(artifact_dir)
+        if resolved_source == XMRF_PARAMETER_SOURCE
+        else None
+    )
+    snapshot_path = resolve_supreme_court_source_verification_snapshot_path(
+        resolved_source,
+        verification_dir=verification_dir,
+    )
+    expected_files = _supreme_court_source_artifact_paths(
+        resolved_source,
+        data_dir=resolved_data_dir,
+        artifact_dir=resolved_artifact_dir,
+    )
+    dependency_paths = {
+        "longdata": resolved_data_dir / "longdata.csv",
+        **expected_files,
+    }
+    refresh_command = _build_supreme_court_source_verification_refresh_command(
+        resolved_source,
+        data_dir=resolved_data_dir,
+        artifact_dir=resolved_artifact_dir,
+        snapshot_path=snapshot_path,
+    )
+    report: dict[str, Any] = {
+        "ready": False,
+        "reason": "missing_snapshot",
+        "parameter_source": resolved_source,
+        "snapshot_path": str(snapshot_path),
+        "refresh_command": refresh_command,
+        "paths": {
+            "data_dir": str(resolved_data_dir),
+            "artifact_dir": None if resolved_artifact_dir is None else str(resolved_artifact_dir),
+            "verification_dir": str(snapshot_path.parent),
+        },
+        "dependency_files": {
+            name: {
+                "path": str(path),
+                "exists": path.exists(),
+                "newer_than_snapshot": False,
+            }
+            for name, path in dependency_paths.items()
+        },
+        "missing_dependencies": sorted(
+            name for name, path in dependency_paths.items() if not path.exists()
+        ),
+        "stale_dependencies": [],
+        "snapshot_exists": snapshot_path.exists(),
+    }
+
+    if not snapshot_path.exists():
+        return report
+
+    snapshot_mtime = snapshot_path.stat().st_mtime
+    for name, path in dependency_paths.items():
+        report["dependency_files"][name]["newer_than_snapshot"] = (
+            path.exists() and path.stat().st_mtime > snapshot_mtime
+        )
+
+    try:
+        snapshot_payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        report["reason"] = "invalid_snapshot_json"
+        report["error"] = str(exc)
+        return report
+
+    if not isinstance(snapshot_payload, dict):
+        report["reason"] = "invalid_snapshot_payload"
+        report["error"] = "Saved source verification snapshot must be a JSON object."
+        return report
+
+    snapshot_paths = snapshot_payload.get("paths")
+    if not isinstance(snapshot_paths, dict):
+        snapshot_paths = {}
+
+    expected_artifact_dir = None if resolved_artifact_dir is None else str(resolved_artifact_dir)
+    report["snapshot_valid"] = snapshot_payload.get("valid") is True
+    report["snapshot_parameter_source_matches"] = (
+        snapshot_payload.get("parameter_source") == resolved_source
+    )
+    report["snapshot_paths_match"] = (
+        snapshot_paths.get("data_dir") == str(resolved_data_dir)
+        and snapshot_paths.get("artifact_dir") == expected_artifact_dir
+    )
+    report["snapshot_payload"] = snapshot_payload
+
+    stale_dependencies = sorted(
+        name
+        for name, details in report["dependency_files"].items()
+        if details["newer_than_snapshot"]
+    )
+    report["stale_dependencies"] = stale_dependencies
+
+    if not report["snapshot_valid"]:
+        report["reason"] = "invalid_snapshot"
+    elif not report["snapshot_parameter_source_matches"]:
+        report["reason"] = "source_mismatch"
+    elif not report["snapshot_paths_match"]:
+        report["reason"] = "path_mismatch"
+    elif report["missing_dependencies"]:
+        report["reason"] = "missing_dependency"
+    elif stale_dependencies:
+        report["reason"] = "stale_snapshot"
+    else:
+        report["ready"] = True
+        report["reason"] = "ready"
+
+    return report
+
+
+def ensure_verified_supreme_court_source_snapshot(
+    data_dir: str | Path | None = None,
+    *,
+    parameter_source: str | None = None,
+    artifact_dir: str | Path | None = None,
+    verification_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    report = build_supreme_court_source_gate_report(
+        data_dir=data_dir,
+        parameter_source=parameter_source,
+        artifact_dir=artifact_dir,
+        verification_dir=verification_dir,
+    )
+    if report["ready"]:
+        return report
+
+    resolved_source = str(report["parameter_source"])
+    snapshot_path = str(report["snapshot_path"])
+    refresh_command = str(report["refresh_command"])
+    reason = str(report["reason"])
+
+    if reason == "missing_snapshot":
+        raise FileNotFoundError(
+            "Missing saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path}. Refresh it with: {refresh_command}"
+        )
+    if reason == "invalid_snapshot_json":
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path} is not valid JSON. Refresh it with: {refresh_command}"
+        )
+    if reason == "invalid_snapshot_payload":
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path} is not a JSON object. Refresh it with: {refresh_command}"
+        )
+    if reason == "invalid_snapshot":
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path} is marked invalid. Refresh it with: {refresh_command}"
+        )
+    if reason == "source_mismatch":
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path} does not match the requested source track. "
+            f"Refresh it with: {refresh_command}"
+        )
+    if reason == "path_mismatch":
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} at {snapshot_path} was built from different source roots. "
+            f"Refresh it with: {refresh_command}"
+        )
+    if reason == "missing_dependency":
+        missing = ", ".join(report["missing_dependencies"])
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} no longer matches the current source roots because required files are missing: "
+            f"{missing}. Refresh it with: {refresh_command}"
+        )
+    if reason == "stale_snapshot":
+        stale = ", ".join(report["stale_dependencies"])
+        raise RuntimeError(
+            "Saved Supreme Court source verification snapshot for "
+            f"{resolved_source!r} is stale because newer source files were detected: {stale}. "
+            f"Refresh it with: {refresh_command}"
+        )
+
+    raise RuntimeError(
+        "Saved Supreme Court source verification snapshot is not ready for benchmark generation. "
+        f"Refresh it with: {refresh_command}"
+    )
+
+
+def _build_supreme_court_source_verification_refresh_command(
+    parameter_source: str,
+    *,
+    data_dir: Path,
+    artifact_dir: Path | None,
+    snapshot_path: Path,
+) -> str:
+    command = [
+        "uv",
+        "run",
+        "lcn-chain-graph",
+        "verify-supreme-court-source",
+        "--data-dir",
+        str(data_dir),
+        "--parameter-source",
+        parameter_source,
+    ]
+    if artifact_dir is not None:
+        command.extend(["--artifact-dir", str(artifact_dir)])
+    command.extend(["--output-json", str(snapshot_path)])
+    return " ".join(shlex.quote(part) for part in command)
+
+
 @lru_cache(maxsize=8)
 def load_supreme_court_judicial_power_artifacts(
     data_dir: str | Path | None = None,
@@ -237,6 +488,77 @@ def load_supreme_court_dual_source_judicial_power_artifacts(
         )
         for parameter_source in DUAL_SOURCE_PARAMETER_SOURCES
     )
+
+
+def build_supreme_court_source_verification_report(
+    data_dir: str | Path | None = None,
+    *,
+    parameter_source: str | None = None,
+    artifact_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    resolved_source = resolve_supreme_court_parameter_source(parameter_source)
+    resolved_data_dir = resolve_supreme_court_data_dir(data_dir)
+    resolved_artifact_dir = (
+        resolve_supreme_court_xmrf_artifact_dir(artifact_dir)
+        if resolved_source == XMRF_PARAMETER_SOURCE
+        else None
+    )
+    expected_files = _supreme_court_source_artifact_paths(
+        resolved_source,
+        data_dir=resolved_data_dir,
+        artifact_dir=resolved_artifact_dir,
+    )
+
+    report: dict[str, Any] = {
+        "parameter_source": resolved_source,
+        "paths": {
+            "data_dir": str(resolved_data_dir),
+            "artifact_dir": None if resolved_artifact_dir is None else str(resolved_artifact_dir),
+        },
+        "artifact_files": {
+            "expected_files": {
+                name: {"path": str(path), "exists": path.exists()}
+                for name, path in expected_files.items()
+            },
+        },
+    }
+    report["artifact_files"]["all_expected_files_present"] = all(
+        entry["exists"] for entry in report["artifact_files"]["expected_files"].values()
+    )
+
+    data_verification = _build_supreme_court_data_verification(resolved_data_dir / "longdata.csv")
+    report["data_verification"] = data_verification
+
+    try:
+        artifacts = load_supreme_court_judicial_power_artifacts(
+            resolved_data_dir,
+            parameter_source=resolved_source,
+            artifact_dir=resolved_artifact_dir,
+        )
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        error_text = str(exc)
+        report["graph_verification"] = {
+            "valid": False,
+            "error": error_text,
+        }
+        report["parameter_verification"] = {
+            "valid": False,
+            "error": error_text,
+        }
+    else:
+        report["graph_verification"] = _build_supreme_court_graph_verification(artifacts.edges)
+        report["parameter_verification"] = _build_supreme_court_parameter_verification(
+            artifacts,
+            requested_source=resolved_source,
+        )
+
+    report["valid"] = bool(
+        report["artifact_files"]["all_expected_files_present"]
+        and report["data_verification"]["valid"]
+        and report["graph_verification"]["valid"]
+        and report["parameter_verification"]["valid"]
+    )
+    return report
 
 
 def _load_hiton_supreme_court_judicial_power_artifacts(
@@ -398,10 +720,15 @@ def build_supreme_court_judicial_power_lcn(
     variant: str,
     artifacts: SupremeCourtJudicialPowerArtifacts,
     narrative: NarrativeSpec,
+    uncertainty_scale: float = DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
     justice_codes: Iterable[str] | None = None,
 ) -> LCNModel:
-    if variant not in {"point", "bootstrap"}:
-        raise ValueError("Supreme Court judicial-power variant must be 'point' or 'bootstrap'.")
+    if variant not in {"point", "bootstrap", "credal"}:
+        raise ValueError(
+            "Supreme Court judicial-power variant must be 'point', 'bootstrap', or 'credal'."
+        )
+    if uncertainty_scale <= 0:
+        raise ValueError("uncertainty_scale must be positive.")
 
     selected_justices = resolve_supreme_court_justices(justice_codes)
     selected_codes = {justice.code for justice in selected_justices}
@@ -440,6 +767,7 @@ def build_supreme_court_judicial_power_lcn(
                     issue_active=issue_active,
                     neighbor_assignment=neighbor_assignment,
                     variant=variant,
+                    uncertainty_scale=uncertainty_scale,
                 )
                 evidence_literals = [
                     ISSUE_ATOM if issue_active else f"not {ISSUE_ATOM}",
@@ -599,18 +927,38 @@ def _conditional_interval(
     issue_active: bool,
     neighbor_assignment: dict[str, bool],
     variant: str,
+    uncertainty_scale: float = DEFAULT_SINGLE_SOURCE_CREDAL_SCALE,
 ) -> tuple[float, float]:
+    point_probability = _conditional_probability(
+        artifacts.fit,
+        justice_code,
+        issue_active,
+        neighbor_assignment,
+    )
     if variant == "point":
-        probability = _conditional_probability(artifacts.fit, justice_code, issue_active, neighbor_assignment)
-        rounded = round(probability, 3)
+        rounded = round(point_probability, 3)
         return rounded, rounded
 
     probabilities = [
         _conditional_probability(sample, justice_code, issue_active, neighbor_assignment)
         for sample in artifacts.bootstrap
     ]
-    lower = round(_quantile(probabilities, 0.025), 3)
-    upper = round(_quantile(probabilities, 0.975), 3)
+    bootstrap_lower = _quantile(probabilities, 0.025)
+    bootstrap_upper = _quantile(probabilities, 0.975)
+    if variant == "bootstrap":
+        lower = round(bootstrap_lower, 3)
+        upper = round(bootstrap_upper, 3)
+        if lower > upper:
+            lower = upper
+        return lower, upper
+
+    half_width = max(
+        point_probability - bootstrap_lower,
+        bootstrap_upper - point_probability,
+        0.0,
+    )
+    lower = round(max(0.0, point_probability - uncertainty_scale * half_width), 3)
+    upper = round(min(1.0, point_probability + uncertainty_scale * half_width), 3)
     if lower > upper:
         lower = upper
     return lower, upper
@@ -679,6 +1027,233 @@ def _quantile(values: list[float], probability: float) -> float:
     upper_value = ordered[upper_index]
     weight = position - lower_index
     return lower_value + weight * (upper_value - lower_value)
+
+
+def _supreme_court_source_artifact_paths(
+    parameter_source: str,
+    *,
+    data_dir: Path,
+    artifact_dir: Path | None,
+) -> dict[str, Path]:
+    if parameter_source == HITON_PARAMETER_SOURCE:
+        return {
+            "adjacency": data_dir / "supreme_hiton_adj.csv",
+            "fit": data_dir / "supreme_hiton_fit9.RData",
+            "bootstrap": data_dir / "supreme_hiton_boot9.RData",
+        }
+
+    assert artifact_dir is not None, "artifact_dir is required for the XMRF source path."
+    adjacency_path, fit_path, boot_path, metadata_path = _supreme_court_xmrf_artifact_paths(
+        artifact_dir,
+        issue_id=JUDICIAL_POWER_ISSUE_ID,
+    )
+    return {
+        "adjacency": adjacency_path,
+        "fit": fit_path,
+        "bootstrap": boot_path,
+        "metadata": metadata_path,
+    }
+
+
+def _build_supreme_court_data_verification(longdata_path: Path) -> dict[str, Any]:
+    if not longdata_path.exists():
+        return {
+            "valid": False,
+            "path": str(longdata_path),
+            "error": f"Missing Supreme Court longdata.csv at {longdata_path}",
+        }
+
+    try:
+        votes_01, issue_values = _load_supreme_court_longdata_matrix(longdata_path)
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        return {
+            "valid": False,
+            "path": str(longdata_path),
+            "error": str(exc),
+        }
+
+    issue_counts = _count_issue_values(issue_values)
+    focus_issue_counts = {
+        str(issue_id): {
+            "label": FOCUS_ISSUE_LABELS[issue_id],
+            "expected": expected_count,
+            "observed": issue_counts.get(issue_id, 0),
+            "matches_expected": issue_counts.get(issue_id, 0) == expected_count,
+        }
+        for issue_id, expected_count in sorted(PUBLISHED_FOCUS_ISSUE_COUNTS.items())
+    }
+    total_cases = int(votes_01.shape[0])
+    justice_count = int(votes_01.shape[1])
+    valid = (
+        total_cases == EXPECTED_SUPREME_COURT_CASE_COUNT
+        and justice_count == len(SUPREME_COURT_JUSTICES)
+        and all(item["matches_expected"] for item in focus_issue_counts.values())
+    )
+    return {
+        "valid": valid,
+        "path": str(longdata_path),
+        "total_cases": total_cases,
+        "expected_total_cases": EXPECTED_SUPREME_COURT_CASE_COUNT,
+        "matches_expected_total_cases": total_cases == EXPECTED_SUPREME_COURT_CASE_COUNT,
+        "justice_count": justice_count,
+        "expected_justice_count": len(SUPREME_COURT_JUSTICES),
+        "matches_expected_justice_count": justice_count == len(SUPREME_COURT_JUSTICES),
+        "issue_counts": {str(issue_id): count for issue_id, count in sorted(issue_counts.items())},
+        "focus_issue_counts": focus_issue_counts,
+    }
+
+
+def _count_issue_values(issue_values: Any) -> dict[int, int]:
+    counts: dict[int, int] = {}
+    for raw_value in issue_values.tolist():
+        issue_id = int(raw_value)
+        counts[issue_id] = counts.get(issue_id, 0) + 1
+    return counts
+
+
+def _build_supreme_court_graph_verification(edges: Iterable[tuple[str, str]]) -> dict[str, Any]:
+    normalized_edges, duplicate_edges, self_loops, unknown_codes = _normalize_supreme_court_edges(edges)
+    degree_by_justice = {justice.code: 0 for justice in SUPREME_COURT_JUSTICES}
+    for left_code, right_code in normalized_edges:
+        degree_by_justice[left_code] += 1
+        degree_by_justice[right_code] += 1
+
+    component_sizes = _supreme_court_component_sizes(normalized_edges)
+    connected_all_justices = component_sizes == [len(SUPREME_COURT_JUSTICES)]
+    valid = not duplicate_edges and not self_loops and not unknown_codes and connected_all_justices
+    return {
+        "valid": valid,
+        "edge_count": len(normalized_edges),
+        "edges": [list(edge) for edge in normalized_edges],
+        "duplicate_edges": [list(edge) for edge in duplicate_edges],
+        "self_loops": [list(edge) for edge in self_loops],
+        "unknown_codes": sorted(unknown_codes),
+        "component_sizes": component_sizes,
+        "connected_all_justices": connected_all_justices,
+        "degree_by_justice": degree_by_justice,
+    }
+
+
+def _normalize_supreme_court_edges(
+    edges: Iterable[tuple[str, str]],
+) -> tuple[
+    tuple[tuple[str, str], ...],
+    tuple[tuple[str, str], ...],
+    tuple[tuple[str, str], ...],
+    tuple[str, ...],
+]:
+    normalized: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    duplicates: list[tuple[str, str]] = []
+    self_loops: list[tuple[str, str]] = []
+    unknown_codes: set[str] = set()
+
+    for left_code, right_code in edges:
+        if left_code not in JUSTICE_BY_CODE:
+            unknown_codes.add(left_code)
+        if right_code not in JUSTICE_BY_CODE:
+            unknown_codes.add(right_code)
+        if left_code == right_code:
+            self_loops.append((left_code, right_code))
+            continue
+        if left_code not in JUSTICE_BY_CODE or right_code not in JUSTICE_BY_CODE:
+            continue
+
+        ordered_edge = (
+            (left_code, right_code)
+            if JUSTICE_BY_CODE[left_code].y_index <= JUSTICE_BY_CODE[right_code].y_index
+            else (right_code, left_code)
+        )
+        if ordered_edge in seen:
+            duplicates.append(ordered_edge)
+            continue
+        seen.add(ordered_edge)
+        normalized.append(ordered_edge)
+
+    normalized.sort(
+        key=lambda edge: (
+            JUSTICE_BY_CODE[edge[0]].y_index,
+            JUSTICE_BY_CODE[edge[1]].y_index,
+        )
+    )
+    duplicates = sorted(
+        duplicates,
+        key=lambda edge: (
+            JUSTICE_BY_CODE.get(edge[0], SupremeCourtJustice(edge[0], "", "", "", 999)).y_index,
+            JUSTICE_BY_CODE.get(edge[1], SupremeCourtJustice(edge[1], "", "", "", 999)).y_index,
+        ),
+    )
+    return tuple(normalized), tuple(duplicates), tuple(self_loops), tuple(sorted(unknown_codes))
+
+
+def _supreme_court_component_sizes(edges: Iterable[tuple[str, str]]) -> list[int]:
+    adjacency: dict[str, set[str]] = {justice.code: set() for justice in SUPREME_COURT_JUSTICES}
+    for left_code, right_code in edges:
+        adjacency[left_code].add(right_code)
+        adjacency[right_code].add(left_code)
+
+    remaining = set(adjacency)
+    component_sizes: list[int] = []
+    while remaining:
+        start = remaining.pop()
+        stack = [start]
+        size = 0
+        while stack:
+            node = stack.pop()
+            size += 1
+            neighbors = adjacency[node] & remaining
+            stack.extend(sorted(neighbors))
+            remaining.difference_update(neighbors)
+        component_sizes.append(size)
+    return sorted(component_sizes, reverse=True)
+
+
+def _build_supreme_court_parameter_verification(
+    artifacts: SupremeCourtJudicialPowerArtifacts,
+    *,
+    requested_source: str,
+) -> dict[str, Any]:
+    normalized_edges, _, _, unknown_codes = _normalize_supreme_court_edges(artifacts.edges)
+    required_parameters = _required_supreme_court_parameter_names(normalized_edges)
+    fit_names = set(artifacts.fit)
+    bootstrap_schema_mismatches = [
+        index
+        for index, sample in enumerate(artifacts.bootstrap)
+        if set(sample) != fit_names
+    ]
+    missing_required_parameters = sorted(required_parameters - fit_names)
+    unexpected_fit_parameters = sorted(fit_names - required_parameters)
+    valid = (
+        not unknown_codes
+        and artifacts.parameter_source == requested_source
+        and not missing_required_parameters
+        and len(artifacts.bootstrap) > 0
+        and not bootstrap_schema_mismatches
+    )
+    return {
+        "valid": valid,
+        "requested_parameter_source": requested_source,
+        "loaded_parameter_source": artifacts.parameter_source,
+        "matches_requested_source": artifacts.parameter_source == requested_source,
+        "fit_parameter_count": len(fit_names),
+        "bootstrap_sample_count": len(artifacts.bootstrap),
+        "required_parameter_count": len(required_parameters),
+        "missing_required_parameters": missing_required_parameters,
+        "unexpected_fit_parameters": unexpected_fit_parameters,
+        "bootstrap_schema_mismatch_indices": bootstrap_schema_mismatches,
+        "all_bootstrap_samples_match_fit_schema": not bootstrap_schema_mismatches,
+    }
+
+
+def _required_supreme_court_parameter_names(edges: Iterable[tuple[str, str]]) -> set[str]:
+    required = {f"h_Y{justice.y_index}" for justice in SUPREME_COURT_JUSTICES}
+    required.update({f"gamma_Y{justice.y_index}" for justice in SUPREME_COURT_JUSTICES})
+    for left_code, right_code in edges:
+        left_index = JUSTICE_BY_CODE[left_code].y_index
+        right_index = JUSTICE_BY_CODE[right_code].y_index
+        low_index, high_index = sorted((left_index, right_index))
+        required.add(f"k_Y{low_index}.Y{high_index}")
+    return required
 
 
 def _load_adjacency_edges(path: Path) -> tuple[tuple[str, str], ...]:
@@ -1080,6 +1655,7 @@ def _run_rscript(script: str) -> str:
 
 
 __all__ = [
+    "DEFAULT_SINGLE_SOURCE_CREDAL_SCALE",
     "DUAL_SOURCE_PARAMETER_SOURCES",
     "ISSUE_ATOM",
     "ISSUE_DESCRIPTION",
@@ -1090,6 +1666,7 @@ __all__ = [
     "SUPREME_COURT_JUSTICES",
     "SupremeCourtJudicialPowerArtifacts",
     "XMRF_PARAMETER_SOURCE",
+    "build_supreme_court_source_verification_report",
     "build_supreme_court_chain_graph",
     "build_supreme_court_dual_source_chain_graph",
     "build_supreme_court_dual_source_pooled_lcn",

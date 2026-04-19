@@ -1,0 +1,525 @@
+{
+  "algorithms": [
+    "approxlp",
+    "ariel",
+    "ccte",
+    "ccte_cm",
+    "ccte_cp",
+    "ccte_e",
+    "ibp",
+    "ijgp",
+    "ijgp_cm",
+    "ijgp_cp",
+    "ijgp_e"
+  ],
+  "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+  "benchmark_id": "supreme_court_judicial_power_smoke",
+  "run_count": 11,
+  "runs": [
+    {
+      "algorithm_count": 10,
+      "algorithms": [
+        {
+          "algorithm": "approxlp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/approxlp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ccte.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_cm",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ccte_cm.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_cp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ccte_cp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_e",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ccte_e.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ibp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ijgp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cm",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ijgp_cm.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ijgp_cp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_e",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy/ijgp_e.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_highs_solver_policy",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 10,
+      "run_name": "smoke_highs_solver_policy",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_highs_solver_policy",
+      "status_counts": {
+        "error": 10
+      },
+      "tier": "smoke_debug",
+      "total_records": 10
+    },
+    {
+      "algorithm_count": 10,
+      "algorithms": [
+        {
+          "algorithm": "approxlp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/approxlp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ccte.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_cm",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ccte_cm.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_cp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ccte_cp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte_e",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ccte_e.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ibp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ijgp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cm",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ijgp_cm.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ijgp_cp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_e",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v2/ijgp_e.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_highs_solver_policy_v2",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 10,
+      "run_name": "smoke_highs_solver_policy_v2",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_highs_solver_policy_v2",
+      "status_counts": {
+        "error": 10
+      },
+      "tier": "smoke_debug",
+      "total_records": 10
+    },
+    {
+      "algorithm_count": 3,
+      "algorithms": [
+        {
+          "algorithm": "approxlp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v3/approxlp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ccte",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v3/ccte.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_policy_v3/ibp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_highs_solver_policy_v3",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 3,
+      "run_name": "smoke_highs_solver_policy_v3",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_highs_solver_policy_v3",
+      "status_counts": {
+        "error": 3
+      },
+      "tier": "smoke_debug",
+      "total_records": 3
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_verbose/ibp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_highs_solver_verbose",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "smoke_highs_solver_verbose",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_highs_solver_verbose",
+      "status_counts": {
+        "error": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_highs_solver_verbose_v2/ibp.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_highs_solver_verbose_v2",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "smoke_highs_solver_verbose_v2",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_highs_solver_verbose_v2",
+      "status_counts": {
+        "error": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 4,
+      "algorithms": [
+        {
+          "algorithm": "approxlp",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression/approxlp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ccte",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression/ccte.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ibp",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression/ibp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ijgp",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression/ijgp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_precision_regression",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 4,
+      "run_name": "smoke_precision_regression",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_precision_regression",
+      "status_counts": {
+        "ok": 4
+      },
+      "tier": "smoke_debug",
+      "total_records": 4
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ccte_e",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_ccte_e/ccte_e.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_precision_regression_ccte_e",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "smoke_precision_regression_ccte_e",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_precision_regression_ccte_e",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 6,
+      "algorithms": [
+        {
+          "algorithm": "ccte_cm",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ccte_cm.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ccte_cp",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ccte_cp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ccte_e",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ccte_e.jsonl",
+          "status_counts": {
+            "error": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cm",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ijgp_cm.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_cp",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ijgp_cp.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        },
+        {
+          "algorithm": "ijgp_e",
+          "entry_count": 1,
+          "source_file": "smoke_precision_regression_variants/ijgp_e.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/smoke_precision_regression_variants",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 6,
+      "run_name": "smoke_precision_regression_variants",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/smoke_precision_regression_variants",
+      "status_counts": {
+        "error": 1,
+        "ok": 5
+      },
+      "tier": "smoke_debug",
+      "total_records": 6
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 1,
+          "source_file": "supreme_court_judicial_power_smoke_repo_curated_check/ariel.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/supreme_court_judicial_power_smoke_repo_curated_check",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "supreme_court_judicial_power_smoke_repo_curated_check",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/supreme_court_judicial_power_smoke_repo_curated_check",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 1,
+          "source_file": "supreme_court_judicial_power_smoke_repo_promotion_check/ariel.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/supreme_court_judicial_power_smoke_repo_promotion_check",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "supreme_court_judicial_power_smoke_repo_promotion_check",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/supreme_court_judicial_power_smoke_repo_promotion_check",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    },
+    {
+      "algorithm_count": 1,
+      "algorithms": [
+        {
+          "algorithm": "ariel",
+          "entry_count": 1,
+          "source_file": "supreme_court_judicial_power_smoke_run/ariel.jsonl",
+          "status_counts": {
+            "ok": 1
+          }
+        }
+      ],
+      "benchmark_bundle_path": "smoke_debug/supreme_court_judicial_power_smoke",
+      "benchmark_id": "supreme_court_judicial_power_smoke",
+      "copied_from_results_root": "results/supreme_court_judicial_power_smoke_run",
+      "inferred_from": "graph_type",
+      "nonempty_algorithm_files": 1,
+      "run_name": "supreme_court_judicial_power_smoke_run",
+      "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/supreme_court_judicial_power_smoke_run",
+      "status_counts": {
+        "ok": 1
+      },
+      "tier": "smoke_debug",
+      "total_records": 1
+    }
+  ],
+  "status_counts": {
+    "error": 26,
+    "ok": 13
+  },
+  "tier": "smoke_debug"
+}

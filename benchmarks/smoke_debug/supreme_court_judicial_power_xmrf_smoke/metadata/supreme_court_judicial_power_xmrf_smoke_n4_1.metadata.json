@@ -1,0 +1,99 @@
+{
+  "family_id": "supreme_court_judicial_power_smoke",
+  "title": "Supreme Court Judicial Power Smoke",
+  "instance_name": "supreme_court_judicial_power_smoke_xmrf_point_seed0000",
+  "seed": 0,
+  "benchmark_family": "supreme_court_judicial_power_smoke",
+  "narrative": "A reduced data-backed sanity-check slice of the Supreme Court judicial-power benchmark that keeps the issue atom and an induced three-justice interaction component for downstream smoke tests.",
+  "structural_property": "The issue atom remains an exogenous parent of every justice vote, while the smoke-test family keeps only the induced Rehnquist-Kennedy-Thomas undirected component as a lightweight downstream check.",
+  "instance_parameters": {
+    "variant": "point",
+    "parameter_source": "xmrf"
+  },
+  "queries": [
+    {
+      "label": "unanimous_liberal_given_judicial_power",
+      "target": "lib_rehnquist and lib_kennedy and lib_thomas",
+      "evidence": "issue_judicial_power",
+      "description": "Probability of a unanimous liberal decision on the reduced smoke-test slice when the case is judicial power."
+    },
+    {
+      "label": "unanimous_conservative_given_judicial_power",
+      "target": "not lib_rehnquist and not lib_kennedy and not lib_thomas",
+      "evidence": "issue_judicial_power",
+      "description": "Probability of a unanimous conservative decision on the reduced smoke-test slice when the case is judicial power."
+    },
+    {
+      "label": "exactly_two_liberal_given_judicial_power",
+      "target": "(lib_rehnquist and lib_kennedy and not lib_thomas) or (lib_rehnquist and not lib_kennedy and lib_thomas) or (not lib_rehnquist and lib_kennedy and lib_thomas)",
+      "evidence": "issue_judicial_power",
+      "description": "Probability of an exact 2-to-1 liberal split on the reduced smoke-test slice when the case is judicial power."
+    },
+    {
+      "label": "exactly_one_liberal_given_judicial_power",
+      "target": "(lib_rehnquist and not lib_kennedy and not lib_thomas) or (not lib_rehnquist and lib_kennedy and not lib_thomas) or (not lib_rehnquist and not lib_kennedy and lib_thomas)",
+      "evidence": "issue_judicial_power",
+      "description": "Probability of an exact 2-to-1 conservative split on the reduced smoke-test slice when the case is judicial power."
+    },
+    {
+      "label": "unanimous_liberal_given_other_issues",
+      "target": "lib_rehnquist and lib_kennedy and lib_thomas",
+      "evidence": "not issue_judicial_power",
+      "description": "Probability of a unanimous liberal decision on the reduced smoke-test slice when the case is not judicial power."
+    },
+    {
+      "label": "unanimous_conservative_given_other_issues",
+      "target": "not lib_rehnquist and not lib_kennedy and not lib_thomas",
+      "evidence": "not issue_judicial_power",
+      "description": "Probability of a unanimous conservative decision on the reduced smoke-test slice when the case is not judicial power."
+    },
+    {
+      "label": "exactly_two_liberal_given_other_issues",
+      "target": "(lib_rehnquist and lib_kennedy and not lib_thomas) or (lib_rehnquist and not lib_kennedy and lib_thomas) or (not lib_rehnquist and lib_kennedy and lib_thomas)",
+      "evidence": "not issue_judicial_power",
+      "description": "Probability of an exact 2-to-1 liberal split on the reduced smoke-test slice when the case is not judicial power."
+    },
+    {
+      "label": "exactly_one_liberal_given_other_issues",
+      "target": "(lib_rehnquist and not lib_kennedy and not lib_thomas) or (not lib_rehnquist and lib_kennedy and not lib_thomas) or (not lib_rehnquist and not lib_kennedy and lib_thomas)",
+      "evidence": "not issue_judicial_power",
+      "description": "Probability of an exact 2-to-1 conservative split on the reduced smoke-test slice when the case is not judicial power."
+    }
+  ],
+  "atom_descriptions": {
+    "issue_judicial_power": "The Supreme Court case falls in the judicial power issue area.",
+    "lib_kennedy": "Justice Anthony Kennedy casts a liberal vote.",
+    "lib_rehnquist": "Chief Justice William Rehnquist casts a liberal vote.",
+    "lib_thomas": "Justice Clarence Thomas casts a liberal vote."
+  },
+  "benchmark_controls": {
+    "scope_policy": {
+      "scope_mode": "reduced_smoke_three_justice",
+      "scope_profile": "smoke",
+      "justice_count": 3,
+      "justice_codes": [
+        "WHRehnquist",
+        "AMKennedy",
+        "CThomas"
+      ],
+      "issue_atom": "issue_judicial_power"
+    },
+    "source_policy": {
+      "source_mode": "single_source",
+      "parameter_source": "xmrf",
+      "graph_policy": "requested_source_track",
+      "verification_snapshot_required": true
+    },
+    "uncertainty_policy": {
+      "representation": "point_estimate",
+      "variant": "point"
+    },
+    "query_policy": {
+      "query_family": "full_vote_patterns",
+      "query_scope": "reduced_smoke_three_justice",
+      "query_count": 8,
+      "complexity_label": "unanimous_and_exactly_k_vote_patterns",
+      "max_formula_atoms": 3
+    }
+  }
+}

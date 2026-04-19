@@ -1,0 +1,31 @@
+{
+  "algorithm_count": 2,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 1,
+      "source_file": "phase3_patched_realistic_point_only_lmcfix_probe/ariel.jsonl",
+      "status_counts": {
+        "ok": 1
+      }
+    },
+    {
+      "algorithm": "ibp",
+      "entry_count": 0,
+      "source_file": "phase3_patched_realistic_point_only_lmcfix_probe/ibp.jsonl",
+      "status_counts": {}
+    }
+  ],
+  "benchmark_bundle_path": "supplemental_reference/supreme_court_judicial_power_variants",
+  "benchmark_id": "supreme_court_judicial_power_variants",
+  "copied_from_results_root": "results/phase3_patched_realistic_point_only_lmcfix_probe",
+  "inferred_from": "graph_type",
+  "nonempty_algorithm_files": 1,
+  "run_name": "phase3_patched_realistic_point_only_lmcfix_probe",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_patched_realistic_point_only_lmcfix_probe",
+  "status_counts": {
+    "ok": 1
+  },
+  "tier": "supplemental_reference",
+  "total_records": 1
+}

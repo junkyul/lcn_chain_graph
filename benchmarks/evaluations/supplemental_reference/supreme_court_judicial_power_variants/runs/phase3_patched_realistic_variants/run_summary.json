@@ -1,0 +1,21 @@
+{
+  "algorithm_count": 1,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 0,
+      "source_file": "phase3_patched_realistic_variants/ariel.jsonl",
+      "status_counts": {}
+    }
+  ],
+  "benchmark_bundle_path": "supplemental_reference/supreme_court_judicial_power_variants",
+  "benchmark_id": "supreme_court_judicial_power_variants",
+  "copied_from_results_root": "results/phase3_patched_realistic_variants",
+  "inferred_from": "heuristic",
+  "nonempty_algorithm_files": 0,
+  "run_name": "phase3_patched_realistic_variants",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_patched_realistic_variants",
+  "status_counts": {},
+  "tier": "supplemental_reference",
+  "total_records": 0
+}

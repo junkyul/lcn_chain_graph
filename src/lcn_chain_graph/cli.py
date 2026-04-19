@@ -29,6 +29,7 @@ from lcn_chain_graph.lcn import LCNModel
 from lcn_chain_graph.parameterization import IntervalParameterizer
 from lcn_chain_graph.problem_verifier import build_problem_verification_report
 from lcn_chain_graph.reports import build_structural_report
+from lcn_chain_graph.supreme_court import build_supreme_court_source_verification_report
 
 
 def _parse_instance_parameter_value(raw_value: str) -> object:
@@ -206,8 +207,19 @@ def _verify_problem_command(args: argparse.Namespace) -> int:
     return 0 if assignment_ok and exact_status != "failed" else 1
 
 
+def _verify_supreme_court_source_command(args: argparse.Namespace) -> int:
+    payload = build_supreme_court_source_verification_report(
+        data_dir=args.data_dir,
+        parameter_source=args.parameter_source,
+        artifact_dir=args.artifact_dir,
+    )
+    write_json(args.output_json, payload)
+    return 0 if payload["valid"] else 1
+
+
 def _export_lcn_benchmark_command(args: argparse.Namespace) -> int:
     bundles: tuple[BenchmarkArtifactBundle, ...]
+    suite = None
     if args.suite_id is not None and (
         args.seed is not None
         or args.count != 1
@@ -250,6 +262,7 @@ def _export_lcn_benchmark_command(args: argparse.Namespace) -> int:
         bundles=bundles,
         output_root=args.output_dir,
         benchmark_name=benchmark_name,
+        suite=suite,
     )
     if args.output_json is not None:
         payload = json.loads((benchmark_dir / "benchmark_manifest.json").read_text(encoding="utf-8"))
@@ -367,6 +380,19 @@ def build_parser() -> argparse.ArgumentParser:
     verify_problem.add_argument("--tolerance", type=float, default=1e-9)
     verify_problem.add_argument("--output-json")
     verify_problem.set_defaults(func=_verify_problem_command)
+
+    verify_supreme_court_source = subparsers.add_parser(
+        "verify-supreme-court-source",
+        help=(
+            "Verify the Supreme Court source-data path, learned-graph artifacts, and parameter schema "
+            "for a requested parameter source."
+        ),
+    )
+    verify_supreme_court_source.add_argument("--data-dir")
+    verify_supreme_court_source.add_argument("--parameter-source", default="hiton")
+    verify_supreme_court_source.add_argument("--artifact-dir")
+    verify_supreme_court_source.add_argument("--output-json")
+    verify_supreme_court_source.set_defaults(func=_verify_supreme_court_source_command)
 
     export_lcn_benchmark = subparsers.add_parser(
         "export-lcn-benchmark",

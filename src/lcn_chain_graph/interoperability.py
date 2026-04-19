@@ -8,13 +8,15 @@ import sys
 from typing import Iterable, Sequence, cast
 
 from lcn_chain_graph.artifacts import write_json, write_text
-from lcn_chain_graph.benchmark_family import BenchmarkArtifactBundle
+from lcn_chain_graph.benchmark_family import BenchmarkArtifactBundle, BenchmarkSuiteSpec
 from lcn_chain_graph.decomposition import LCNDecomposition
 from lcn_chain_graph.lcn import LCNModel
 from lcn_chain_graph.reports import build_structural_report
 
 
 _DOWNSTREAM_APPROX_ALGORITHMS = ("ariel", "ibp", "ccte", "ccte_e", "approxlp")
+_SHARED_EXPORT_FORMAT = "lcn_solver_benchmark_bundle"
+_SHARED_EXPORT_VERSION = 1
 
 
 def _sanitize_benchmark_name(name: str) -> str:
@@ -30,6 +32,131 @@ def _default_lcn_source_root() -> Path | None:
     if workspace_candidate.exists():
         return workspace_candidate
     return None
+
+
+def _portable_runner_source_path() -> Path:
+    return Path(__file__).resolve().parents[2] / "scripts" / "run_exported_benchmark.py"
+
+
+def _shared_runner_relative_path() -> str:
+    return "run_benchmark.py"
+
+
+def _shared_readme_relative_path() -> str:
+    return "README.md"
+
+
+def _build_shared_entry_points(recommended_algorithms: Sequence[str]) -> dict[str, object]:
+    return {
+        "portable_runner": {
+            "path": _shared_runner_relative_path(),
+            "kind": "python_script",
+            "supported_algorithms": list(_DOWNSTREAM_APPROX_ALGORITHMS),
+            "default_algorithms": list(recommended_algorithms),
+            "uses_manifest": True,
+            "requires_lcn_source_root": True,
+        }
+    }
+
+
+def _write_portable_runner(benchmark_dir: Path) -> None:
+    source_path = _portable_runner_source_path()
+    runner_path = benchmark_dir / _shared_runner_relative_path()
+    runner_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+    runner_path.chmod(0o755)
+
+
+def _build_shared_benchmark_readme(
+    *,
+    benchmark_name: str,
+    suite_guidance: dict[str, object],
+    manifest_instances: Sequence[dict[str, object]],
+) -> str:
+    recommended_algorithms = cast(list[str], suite_guidance["recommended_algorithms"])
+    unsupported_algorithms = cast(list[str], suite_guidance["unsupported_algorithms"])
+    notes = cast(list[str], suite_guidance["notes"])
+    instance_lines = "\n".join(
+        f"- `{instance['lcn_file_name']}`: source `{instance['source_instance_name']}` with {instance['num_atoms']} atoms and {instance['num_sentences']} sentences."
+        for instance in manifest_instances
+    )
+    note_lines = "\n".join(f"- {note}" for note in notes)
+    unsupported_line = ", ".join(unsupported_algorithms) if unsupported_algorithms else "none"
+    recommended_line = " ".join(recommended_algorithms) if recommended_algorithms else ""
+
+    return (
+        f"# {benchmark_name} Shared Benchmark Export\n\n"
+        "This folder is a shareable solver-facing benchmark bundle. It is self-describing and does not require the `lcn_chain_graph` codebase to run.\n\n"
+        "## Requirements\n\n"
+        "- a `codes/LCN` checkout on the receiving machine\n"
+        "- a Python environment that can run `codes/LCN/experiments/run_experiment.py`\n"
+        "- `ipopt` available on `PATH`\n\n"
+        "## Run The Bundle\n\n"
+        "Use the included portable runner from this directory:\n\n"
+        "```bash\n"
+        "python run_benchmark.py --lcn-source-root /path/to/LCN\n"
+        "```\n\n"
+        "Choose algorithms explicitly when needed:\n\n"
+        "```bash\n"
+        f"python run_benchmark.py --lcn-source-root /path/to/LCN --algorithms {recommended_line or 'ariel'}\n"
+        "python run_benchmark.py --lcn-source-root /path/to/LCN --algorithms ibp ccte\n"
+        "```\n\n"
+        "Any additional `codes/LCN/experiments/run_experiment.py` options can be passed through directly, for example:\n\n"
+        "```bash\n"
+        "python run_benchmark.py --lcn-source-root /path/to/LCN --time-limit 180 --verbosity 1\n"
+        "```\n\n"
+        "The runner reads `benchmark_manifest.json`, resolves the experiment input mirror automatically, defaults to manifest-recommended algorithms when `--algorithms` is omitted, and refuses to reuse non-empty result files unless `--allow-resume` is passed.\n\n"
+        "## Bundle Layout\n\n"
+        "- `benchmark_manifest.json`: portable bundle manifest and runner metadata\n"
+        "- `run_benchmark.py`: standalone runner copied from this repository\n"
+        "- `lcn/`: canonical exported `.lcn` files\n"
+        "- `benchmarks/`: `codes/LCN` experiment-ready input mirror\n"
+        "- `metadata/`, `reports/`, `scenarios/`: inspection artifacts\n\n"
+        "## Instances\n\n"
+        f"{instance_lines}\n\n"
+        "## Algorithm Guidance\n\n"
+        f"- Recommended by manifest: `{', '.join(recommended_algorithms) if recommended_algorithms else 'none'}`\n"
+        f"- Explicit override-only algorithms: `{unsupported_line}`\n"
+        f"{note_lines}\n"
+    )
+
+
+def _validate_shared_bundle_contract(
+    benchmark_dir: Path,
+    manifest: dict[str, object],
+    errors: list[str],
+) -> None:
+    export_format = manifest.get("export_format")
+    if not isinstance(export_format, dict):
+        errors.append("Manifest export_format entry is missing or invalid.")
+    else:
+        if export_format.get("name") != _SHARED_EXPORT_FORMAT:
+            errors.append("Manifest export_format.name does not match the shared benchmark format name.")
+        if export_format.get("version") != _SHARED_EXPORT_VERSION:
+            errors.append("Manifest export_format.version does not match the shared benchmark format version.")
+
+    entry_points = manifest.get("entry_points")
+    if not isinstance(entry_points, dict):
+        errors.append("Manifest entry_points entry is missing or invalid.")
+    else:
+        portable_runner = entry_points.get("portable_runner")
+        if not isinstance(portable_runner, dict):
+            errors.append("Manifest portable_runner entry point is missing or invalid.")
+        else:
+            runner_path = portable_runner.get("path")
+            if runner_path != _shared_runner_relative_path():
+                errors.append("Manifest portable_runner path does not match the exported shared runner path.")
+            elif not (benchmark_dir / runner_path).exists():
+                errors.append(f"Missing exported portable runner artifact: {benchmark_dir / runner_path}")
+
+    documentation = manifest.get("documentation")
+    if not isinstance(documentation, dict):
+        errors.append("Manifest documentation entry is missing or invalid.")
+    else:
+        readme_path = documentation.get("shared_readme")
+        if readme_path != _shared_readme_relative_path():
+            errors.append("Manifest shared_readme path does not match the exported README path.")
+        elif not (benchmark_dir / readme_path).exists():
+            errors.append(f"Missing exported shared README artifact: {benchmark_dir / readme_path}")
 
 
 def find_benchmark_manifest_path(path: str | Path) -> Path | None:
@@ -131,7 +258,7 @@ def _build_downstream_algorithm_guidance(model: LCNModel) -> dict[str, object]:
     recommended_algorithms = ["ariel"]
     unsupported_algorithms = [algorithm for algorithm in _DOWNSTREAM_APPROX_ALGORITHMS if algorithm != "ariel"]
     notes = [
-        "Phase 4 standardizes on Ariel for downstream runs because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
+        "Ariel is the default downstream algorithm for these shared bundles because it is the published and currently stable algorithm in codes/LCN; chain-graph validation and decomposition checks remain responsibilities of lcn_chain_graph.",
     ]
     if has_compound_parent_components:
         notes.append(
@@ -322,6 +449,10 @@ def _validate_exported_instance(
             errors.append(
                 f"Metadata instance_name mismatch: expected {source_instance_name}, found {metadata.get('instance_name')}."
             )
+        manifest_controls = instance.get("benchmark_controls") or None
+        metadata_controls = metadata.get("benchmark_controls") or None
+        if manifest_controls != metadata_controls:
+            errors.append("Manifest benchmark_controls entry does not match the metadata artifact.")
 
     structural_report_path = resolved_paths.get("structural_report")
     stored_report: dict[str, object] = {}
@@ -360,6 +491,7 @@ def validate_exported_benchmark(path: str | Path) -> dict[str, object]:
     benchmark_dir = manifest_path.parent
     errors: list[str] = []
     manifest = _validate_json_dict(manifest_path, label="benchmark manifest", errors=errors)
+    _validate_shared_bundle_contract(benchmark_dir, manifest, errors)
     instances_obj = manifest.get("instances", [])
     if not isinstance(instances_obj, list):
         raise ValueError("benchmark_manifest.json must contain an 'instances' list.")
@@ -442,6 +574,7 @@ def export_bundles_to_lcn_benchmark_layout(
     bundles: tuple[BenchmarkArtifactBundle, ...],
     output_root: str | Path,
     benchmark_name: str,
+    suite: BenchmarkSuiteSpec | None = None,
 ) -> Path:
     if not bundles:
         raise ValueError("At least one benchmark bundle is required for compatibility export.")
@@ -481,26 +614,32 @@ def export_bundles_to_lcn_benchmark_layout(
         write_text(scenario_dir / scenario_file_name, bundle.scenario_markdown)
         instance_guidances.append(guidance)
 
-        manifest_instances.append(
-            {
-                "index": index,
-                "lcn_file_name": lcn_file_name,
-                "lcn_relative_path": str(Path("lcn") / lcn_file_name),
-                "experiment_lcn_relative_path": str(Path("benchmarks") / sanitized_name / lcn_file_name),
-                "metadata_relative_path": str(Path("metadata") / metadata_file_name),
-                "structural_report_relative_path": str(Path("reports") / report_file_name),
-                "scenario_relative_path": str(Path("scenarios") / scenario_file_name),
-                "source_instance_name": bundle.instance_name,
-                "source_family_id": bundle.family_id,
-                "num_atoms": len(bundle.lcn.atoms),
-                "num_sentences": len(bundle.lcn.sentences),
-                "instance_parameters": dict(bundle.instance_parameters),
-                "downstream_algorithm_guidance": guidance,
-            }
-        )
+        instance_manifest = {
+            "index": index,
+            "lcn_file_name": lcn_file_name,
+            "lcn_relative_path": str(Path("lcn") / lcn_file_name),
+            "experiment_lcn_relative_path": str(Path("benchmarks") / sanitized_name / lcn_file_name),
+            "metadata_relative_path": str(Path("metadata") / metadata_file_name),
+            "structural_report_relative_path": str(Path("reports") / report_file_name),
+            "scenario_relative_path": str(Path("scenarios") / scenario_file_name),
+            "source_instance_name": bundle.instance_name,
+            "source_family_id": bundle.family_id,
+            "num_atoms": len(bundle.lcn.atoms),
+            "num_sentences": len(bundle.lcn.sentences),
+            "instance_parameters": dict(bundle.instance_parameters),
+            "downstream_algorithm_guidance": guidance,
+        }
+        if bundle.benchmark_controls:
+            instance_manifest["benchmark_controls"] = dict(bundle.benchmark_controls)
+        manifest_instances.append(instance_manifest)
 
     suite_guidance = _aggregate_algorithm_guidance(instance_guidances)
     manifest = {
+        "export_format": {
+            "name": _SHARED_EXPORT_FORMAT,
+            "version": _SHARED_EXPORT_VERSION,
+            "portable": True,
+        },
         "benchmark_name": sanitized_name,
         "benchmark_root": ".",
         "lcn_input_dir": "lcn",
@@ -511,11 +650,30 @@ def export_bundles_to_lcn_benchmark_layout(
             "algorithms": suite_guidance["recommended_algorithms"],
         },
         "downstream_algorithm_guidance": suite_guidance,
+        "entry_points": _build_shared_entry_points(cast(list[str], suite_guidance["recommended_algorithms"])),
+        "documentation": {
+            "shared_readme": _shared_readme_relative_path(),
+        },
         "instance_count": len(manifest_instances),
         "family_ids": list(dict.fromkeys(bundle.family_id for bundle in bundles)),
         "instances": manifest_instances,
     }
+    if suite is not None:
+        manifest["suite_id"] = suite.suite_id
+        manifest["suite_title"] = suite.title
+        manifest["suite_description"] = suite.description
+        if suite.problem_category:
+            manifest["problem_category"] = dict(suite.problem_category)
     write_json(benchmark_dir / "benchmark_manifest.json", manifest)
+    _write_portable_runner(benchmark_dir)
+    write_text(
+        benchmark_dir / _shared_readme_relative_path(),
+        _build_shared_benchmark_readme(
+            benchmark_name=sanitized_name,
+            suite_guidance=suite_guidance,
+            manifest_instances=manifest_instances,
+        ),
+    )
     return benchmark_dir
 
 

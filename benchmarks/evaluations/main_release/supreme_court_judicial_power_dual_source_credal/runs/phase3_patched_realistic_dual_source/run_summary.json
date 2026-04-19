@@ -1,0 +1,21 @@
+{
+  "algorithm_count": 1,
+  "algorithms": [
+    {
+      "algorithm": "ariel",
+      "entry_count": 0,
+      "source_file": "phase3_patched_realistic_dual_source/ariel.jsonl",
+      "status_counts": {}
+    }
+  ],
+  "benchmark_bundle_path": "main_release/supreme_court_judicial_power_dual_source_credal",
+  "benchmark_id": "supreme_court_judicial_power_dual_source_credal",
+  "copied_from_results_root": "results/phase3_patched_realistic_dual_source",
+  "inferred_from": "heuristic",
+  "nonempty_algorithm_files": 0,
+  "run_name": "phase3_patched_realistic_dual_source",
+  "source_run_dir": "/Users/junkyul/gitLCN/lcn_chain_graph/results/phase3_patched_realistic_dual_source",
+  "status_counts": {},
+  "tier": "main_release",
+  "total_records": 0
+}
