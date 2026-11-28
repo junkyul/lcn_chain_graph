@@ -11,6 +11,7 @@ from lcn_chain_graph.lcn import LCNModel
 from lcn_chain_graph.models import NarrativeSpec
 from lcn_chain_graph.parameterization import IntervalParameterizer
 import lcn_chain_graph.supreme_court as supreme_court
+import lcn_chain_graph.synthetic_court as synthetic_court
 
 
 GraphBuilder = Callable[[str, dict[str, object]], ChainGraph]
@@ -1424,7 +1425,109 @@ def _build_supreme_court_judicial_power_smoke_bundle(
     )
 
 
+def _resolve_synthetic_court_parameters(parameters: dict[str, object]) -> dict[str, object]:
+    k = _require_int_parameter(parameters, "num_voters", minimum=3)
+    if k > 12:
+        raise ValueError("Parameter 'num_voters' must be at most 12.")
+    edge_prob = parameters.get("edge_prob", 0.4)
+    if isinstance(edge_prob, bool) or not isinstance(edge_prob, (int, float)) or not 0 <= edge_prob <= 1:
+        raise ValueError("Parameter 'edge_prob' must be in [0, 1].")
+    max_degree = _require_int_parameter({"max_degree": parameters.get("max_degree", 4)}, "max_degree", minimum=1)
+    variant = str(parameters.get("variant", "credal")).lower()
+    if variant not in {"point", "credal"}:
+        raise ValueError("Parameter 'variant' must be 'point' or 'credal'.")
+    resolved: dict[str, object] = {"num_voters": k, "edge_prob": float(edge_prob),
+                                   "max_degree": max_degree, "variant": variant}
+    if variant == "credal":
+        width = parameters.get("width", 0.05)
+        if isinstance(width, bool) or not isinstance(width, (int, float)) or not 0 < width < 0.5:
+            raise ValueError("Parameter 'width' must be in (0, 0.5).")
+        resolved["width"] = float(width)
+    return resolved
+
+
+def _build_synthetic_court_instance_label(instance_parameters: dict[str, object]) -> str:
+    p = _resolve_synthetic_court_parameters(instance_parameters)
+    label = f"v{p['num_voters']}_p{round(100 * float(cast(float, p['edge_prob'])))}_d{p['max_degree']}_{p['variant']}"
+    if p["variant"] == "credal":
+        label += f"_w{round(1000 * float(cast(float, p['width'])))}"
+    return label
+
+
+def _build_synthetic_court_queries(instance_parameters: dict[str, object]) -> tuple[BenchmarkQuery, ...]:
+    k = int(cast(int, _resolve_synthetic_court_parameters(instance_parameters)["num_voters"]))
+    issue = synthetic_court.ISSUE_ATOM
+    out = [BenchmarkQuery(
+        label="first_vote_given_issue", target=synthetic_court.voter_atom(1), evidence=issue,
+        description="Probability that voter 1 votes liberal when the case is in the issue area.")]
+    for liberal in (True, False):
+        for ev, tag in ((issue, "issue"), (f"not {issue}", "other")):
+            out.append(BenchmarkQuery(
+                label=f"unanimous_{'liberal' if liberal else 'conservative'}_given_{tag}",
+                target=synthetic_court.unanimous_formula(k, liberal), evidence=ev,
+                description="Probability of a unanimous vote."))
+    return tuple(out)
+
+
+def _build_synthetic_court_bundle(
+    family: BenchmarkFamilySpec,
+    instance_name: str,
+    seed: int,
+    instance_parameters: dict[str, object],
+) -> BenchmarkArtifactBundle:
+    import random
+    p = _resolve_synthetic_court_parameters(instance_parameters)
+    k = int(cast(int, p["num_voters"]))
+    rng = random.Random(f"synthetic_court:{seed}:{k}")
+    edges = synthetic_court.synthetic_voter_graph(
+        k, float(cast(float, p["edge_prob"])), int(cast(int, p["max_degree"])), rng)
+    params = synthetic_court.synthetic_parameters(k, edges, rng)
+    graph = synthetic_court.build_synthetic_court_chain_graph(instance_name, k, edges)
+    atom_descriptions = {node: graph.node_descriptions.get(node, "") for node in graph.nodes()}
+    narrative = NarrativeSpec(title=family.title, summary=family.narrative,
+                              benchmark_family=family.family_id,
+                              atom_descriptions=atom_descriptions)
+    lcn = synthetic_court.build_synthetic_court_lcn(
+        name=instance_name, narrative=narrative, num_voters=k, edges=edges,
+        parameters=params, variant=str(p["variant"]),
+        width=float(cast(float, p.get("width", 0.0))))
+    decomposition = LCNDecomposition.from_lcn(lcn)
+    skeleton = InferenceSkeletonBuilder.from_decomposition(decomposition)
+    queries = family.build_queries(instance_parameters)
+    return BenchmarkArtifactBundle(
+        family_id=family.family_id, title=family.title, narrative=family.narrative,
+        structural_property=family.structural_property, instance_name=instance_name,
+        seed=seed, graph=graph, lcn=lcn, decomposition=decomposition, skeleton=skeleton,
+        queries=queries,
+        scenario_markdown=family.render_scenario_markdown(
+            instance_name, seed, instance_parameters, queries, atom_descriptions),
+        instance_parameters=instance_parameters,
+    )
+
+
 _BENCHMARK_FAMILIES: dict[str, BenchmarkFamilySpec] = {
+    "synthetic_court": BenchmarkFamilySpec(
+        family_id="synthetic_court",
+        title="Synthetic Court",
+        narrative=(
+            "A synthetic stand-in for the Supreme Court judicial-power benchmark: one issue atom feeding a"
+            " k-voter undirected interaction component, with every voter conditioned on each configuration of"
+            " the issue and its neighbours. Parameters come from a seeded issue-dependent Ising model, so"
+            " every instance is consistent by construction."
+        ),
+        structural_property=(
+            "The issue atom is an exogenous parent of every vote, and the k vote atoms form one undirected"
+            " chain component (a random connected graph of bounded degree)."
+        ),
+        atom_descriptions={},
+        graph_builder=lambda name, instance_parameters: ChainGraph(name=name),
+        query_builder=_build_synthetic_court_queries,
+        default_seed=0,
+        default_instance_parameters={"num_voters": 5, "variant": "credal"},
+        parameter_resolver=_resolve_synthetic_court_parameters,
+        instance_name_builder=_build_synthetic_court_instance_label,
+        bundle_builder=_build_synthetic_court_bundle,
+    ),
     "alarm_response": BenchmarkFamilySpec(
         family_id="alarm_response",
         title="Alarm Response",

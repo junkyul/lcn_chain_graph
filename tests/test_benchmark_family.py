@@ -124,3 +124,45 @@ def test_structure_knobs_add_dependence_and_keep_a_chain_graph() -> None:
         assert bundle.instance_name != base.instance_name
     sc = family.instantiate(seed=3, instance_parameters={"num_zones": 6, "shared_cause_stride": 2})
     assert "Shared_Cause" in sc.graph.nodes()
+
+
+def test_synthetic_court_is_consistent_by_construction() -> None:
+    """The issue prior x Ising model satisfies every generated sentence."""
+    import math
+    import random
+    from itertools import product
+
+    from lcn_chain_graph import synthetic_court as sc
+    from lcn_chain_graph.benchmark_family import get_benchmark_family
+
+    family = get_benchmark_family("synthetic_court")
+    for variant in ("point", "credal"):
+        bundle = family.instantiate(seed=5, instance_parameters={"num_voters": 4, "variant": variant})
+        k = 4
+        rng = random.Random(f"synthetic_court:5:{k}")
+        edges = sc.synthetic_voter_graph(k, 0.4, 4, rng)
+        h, b, J = sc.synthetic_parameters(k, edges, rng)
+        joint = {}
+        for issue in (0, 1):
+            weights = {}
+            for votes in product((0, 1), repeat=k):
+                e = sum((h[i] + b[i] * issue) * votes[i - 1] for i in range(1, k + 1))
+                e += sum(J[(u, v)] * (votes[u - 1] == votes[v - 1]) for u, v in edges)
+                weights[votes] = math.exp(e)
+            z = sum(weights.values())
+            for votes, w in weights.items():
+                joint[(issue,) + votes] = (sc.ISSUE_PRIOR if issue else 1 - sc.ISSUE_PRIOR) * w / z
+        names = [sc.ISSUE_ATOM] + [sc.voter_atom(i) for i in range(1, k + 1)]
+
+        def holds(formula, state):
+            env = dict(zip(names, state))
+            expr = formula
+            for name in sorted(names, key=len, reverse=True):
+                expr = expr.replace(name, str(bool(env[name])))
+            return eval(expr)  # noqa: S307 -- test-only, formulas built above
+
+        for s in bundle.lcn.sentences:
+            num = sum(p for st, p in joint.items() if holds(s.phi.text, st)
+                      and (s.given is None or holds(s.given.text, st)))
+            den = sum(p for st, p in joint.items() if s.given is None or holds(s.given.text, st))
+            assert s.lower - 1e-9 <= num / den <= s.upper + 1e-9, s.label
