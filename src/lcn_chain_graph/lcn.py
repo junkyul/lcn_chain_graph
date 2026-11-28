@@ -11,7 +11,7 @@ from lcn_chain_graph.models import FormulaSpec, LCNSentence, NarrativeSpec, Prop
 _LINE_PATTERN = re.compile(
     r"^\s*(?P<label>[A-Za-z][A-Za-z0-9_]*)\s*:\s*"
     r"(?P<lower>[0-9]*\.?[0-9]+)\s*<=\s*P\((?P<body>.+)\)\s*<=\s*"
-    r"(?P<upper>[0-9]*\.?[0-9]+)\s*$"
+    r"(?P<upper>[0-9]*\.?[0-9]+)\s*(?:;\s*(?P<tau>True|False)\s*)?$"
 )
 
 _TITLE_PREFIX = "title:"
@@ -69,7 +69,7 @@ class LCNModel:
         proposed_directed: set[tuple[str, str]] = set()
         for sentence in self.sentences:
             phi_atoms = sentence.phi.atoms()
-            if len(phi_atoms) > 1:
+            if sentence.effective_tau():
                 for left, right in combinations(sorted(phi_atoms), 2):
                     graph.add_undirected_edge(left, right)
             if sentence.given is not None:
@@ -131,6 +131,8 @@ class LCNModel:
                     phi=FormulaSpec(phi_text),
                     upper=float(match.group("upper")),
                     given=given,
+                    tau=(None if match.group("tau") is None
+                         else match.group("tau") == "True"),
                 )
             )
 

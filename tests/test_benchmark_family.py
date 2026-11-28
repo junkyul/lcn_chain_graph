@@ -96,3 +96,31 @@ def test_cli_generate_family_batch_is_deterministic(tmp_path: Path) -> None:
         assert (output_one / name / "scenario.md").read_text(encoding="utf-8") == (
             output_two / name / "scenario.md"
         ).read_text(encoding="utf-8")
+
+def test_supreme_court_num_justices_scope_is_nested() -> None:
+    from lcn_chain_graph import supreme_court as sc
+    from lcn_chain_graph.benchmark_family import get_benchmark_family
+    assert sc.supreme_court_scope_codes(3) == sc.SMOKE_TEST_JUSTICE_CODES
+    for k in range(3, 9):
+        assert sc.supreme_court_scope_codes(k + 1)[:k] == sc.supreme_court_scope_codes(k)
+    family = get_benchmark_family("supreme_court_judicial_power")
+    params = family.resolve_instance_parameters({"num_justices": 5})
+    assert params["num_justices"] == 5
+    assert "_j5_" in family.default_instance_name(1, {"num_justices": 5})
+    assert len(family.build_queries(params)) == 6
+    full = family.resolve_instance_parameters({"num_justices": 9})
+    assert "num_justices" not in full                 # 9 = the full court
+
+
+def test_structure_knobs_add_dependence_and_keep_a_chain_graph() -> None:
+    from lcn_chain_graph.benchmark_family import get_benchmark_family
+    family = get_benchmark_family("wildfire_evacuation_chain")
+    base = family.instantiate(seed=3, instance_parameters={"num_zones": 6})
+    for knob in ({"exogenous_every": 2}, {"shared_cause_stride": 2},
+                 {"cross_link_prob": 1.0, "max_cross_parents": 2}):
+        bundle = family.instantiate(seed=3, instance_parameters={"num_zones": 6, **knob})
+        assert bundle.graph.is_chain_graph()
+        assert len(bundle.graph.directed_edges) > len(base.graph.directed_edges)
+        assert bundle.instance_name != base.instance_name
+    sc = family.instantiate(seed=3, instance_parameters={"num_zones": 6, "shared_cause_stride": 2})
+    assert "Shared_Cause" in sc.graph.nodes()

@@ -10,7 +10,7 @@ MISMATCH = False
 _LINE_PATTERN = re.compile(
     r"^\s*(?P<label>[A-Za-z][A-Za-z0-9_]*)\s*:\s*"
     r"(?P<lower>[0-9]*\.?[0-9]+)\s*<=\s*P\((?P<body>.+)\)\s*<=\s*"
-    r"(?P<upper>[0-9]*\.?[0-9]+)\s*$"
+    r"(?P<upper>[0-9]*\.?[0-9]+)\s*(?:;\s*(?:True|False)\s*)?$"
 )
 _TOKEN_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _RESERVED = {"and", "or", "not", "xor", "nand", "nor", "true", "false"}

@@ -58,6 +58,11 @@ class LCNSentence:
     given: FormulaSpec | None = None
     description: str = ""
     role: str = "generic"
+    # Whether the atoms of phi are mutually dependent (the LCN "tau" flag).
+    # None means "not stated": this repository then treats a multi-atom phi as
+    # dependent (undirected structure), and to_lcn_line writes it explicitly
+    # as "; True" so that every downstream parser reads the same structure.
+    tau: bool | None = None
 
     def __post_init__(self) -> None:
         if not (0.0 <= self.lower <= self.upper <= 1.0):
@@ -76,7 +81,19 @@ class LCNSentence:
             body = self.phi.text
         else:
             body = f"{self.phi.text} | {self.given.text}"
-        return f"{self.label}: {lower} <= P({body}) <= {upper}"
+        line = f"{self.label}: {lower} <= P({body}) <= {upper}"
+        if self.effective_tau():
+            line += " ; True"
+        elif self.tau is False and len(self.phi.atoms()) > 1:
+            line += " ; False"
+        return line
+
+    def effective_tau(self) -> bool:
+        """tau as this repository interprets it: explicit if stated, else
+        True exactly when phi has several atoms."""
+        if self.tau is not None:
+            return bool(self.tau) and len(self.phi.atoms()) > 1
+        return len(self.phi.atoms()) > 1
 
 
 @dataclass

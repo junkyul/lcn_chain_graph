@@ -151,8 +151,10 @@ class BenchmarkFamilySpec:
     ) -> dict[str, object]:
         resolved_parameters = dict(self.default_instance_parameters)
         resolved_parameters.update(instance_parameters or {})
+        knobs = _split_structure_knobs(resolved_parameters)
         if self.parameter_resolver is not None:
             resolved_parameters = self.parameter_resolver(resolved_parameters)
+        resolved_parameters.update(knobs)
         return resolved_parameters
 
     def build_queries(self, instance_parameters: dict[str, object]) -> tuple[BenchmarkQuery, ...]:
@@ -187,6 +189,7 @@ class BenchmarkFamilySpec:
         graph = self.graph_builder(resolved_name, resolved_parameters)
         for atom, description in self.atom_descriptions.items():
             graph.add_node(atom, description=description)
+        apply_structure_knobs(graph, resolved_parameters, seed=resolved_seed)
         resolved_atom_descriptions = {node: graph.node_descriptions.get(node, "") for node in graph.nodes()}
         queries = self.build_queries(resolved_parameters)
 
@@ -266,6 +269,9 @@ class BenchmarkFamilySpec:
             label = self.instance_name_builder(self.resolve_instance_parameters(instance_parameters))
             if label:
                 name_parts.append(label)
+        knob_label = _structure_knob_label(self.resolve_instance_parameters(instance_parameters))
+        if knob_label:
+            name_parts.append(knob_label)
         name_parts.append(f"seed{seed:04d}")
         return "_".join(name_parts)
 
@@ -400,6 +406,102 @@ def _build_clinic_triage_graph(name: str, instance_parameters: dict[str, object]
     graph.add_directed_edge("TestOrder", "FollowUp")
     graph.add_undirected_edge("Callback", "FollowUp")
     return graph
+
+
+# ----------------------------------------------------------------------
+# Structure knobs (any graph-built family): add dependence that a plain chain
+# of components lacks, so that the LCN's independence assertions are no longer
+# all implied by a junction tree of the chain (the CJT program then has
+# bilinear rows). Each knob only adds directed edges from an EARLIER to a LATER
+# chain component (in topological order), so the result is still a chain graph.
+#
+#   shared_cause_stride=s   one root "Shared_Cause" is a parent of every s-th
+#                           component (long-range dependence through a common
+#                           cause);
+#   exogenous_every=k       every k-th component also gets its own independent
+#                           root "Factor_<i>" (a V-structure: two independent
+#                           parent components);
+#   cross_link_prob=p       each component gets an extra parent from a
+#                           non-adjacent earlier component with probability p,
+#                           at most max_cross_parents of them (default 1).
+# ----------------------------------------------------------------------
+STRUCTURE_KNOBS = ("shared_cause_stride", "exogenous_every", "cross_link_prob",
+                   "max_cross_parents")
+
+
+def _split_structure_knobs(parameters: dict[str, object]) -> dict[str, object]:
+    """Remove the structure knobs from ``parameters`` (so family resolvers see
+    only their own keys) and return them, validated."""
+    knobs = {k: parameters.pop(k) for k in STRUCTURE_KNOBS if k in parameters}
+    for key in ("shared_cause_stride", "exogenous_every", "max_cross_parents"):
+        if key in knobs:
+            value = knobs[key]
+            if not isinstance(value, int) or value < 1:
+                raise ValueError(f"Parameter '{key}' must be a positive integer.")
+    if "cross_link_prob" in knobs:
+        value = knobs["cross_link_prob"]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0.0 <= value <= 1.0:
+            raise ValueError("Parameter 'cross_link_prob' must be in [0, 1].")
+        knobs["cross_link_prob"] = float(value)
+    if "max_cross_parents" in knobs and "cross_link_prob" not in knobs:
+        raise ValueError("Parameter 'max_cross_parents' needs 'cross_link_prob'.")
+    return knobs
+
+
+def _structure_knob_label(parameters: dict[str, object]) -> str:
+    parts = []
+    if "shared_cause_stride" in parameters:
+        parts.append(f"sc{parameters['shared_cause_stride']}")
+    if "exogenous_every" in parameters:
+        parts.append(f"ex{parameters['exogenous_every']}")
+    if "cross_link_prob" in parameters:
+        parts.append(f"xl{round(100 * float(parameters['cross_link_prob']))}")
+        if parameters.get("max_cross_parents", 1) != 1:
+            parts.append(f"mx{parameters['max_cross_parents']}")
+    return "_".join(parts)
+
+
+def apply_structure_knobs(graph: ChainGraph, parameters: dict[str, object], *, seed: int) -> None:
+    """Add the knob edges to ``graph`` in place (see STRUCTURE_KNOBS)."""
+    import random
+
+    if not any(key in parameters for key in STRUCTURE_KNOBS):
+        return
+    # Knob edges attach to single-atom components only: a new parent of a
+    # compound component would give it a non-parent predecessor, whose block
+    # independence the LCN's atom-wise Markov condition implies only through
+    # the intersection property (which needs positivity). CJT could then not
+    # stay exact on its ordered tree.
+    components = [c for c in graph.topological_components() if len(c) == 1]
+    entry = [component[0] for component in components]
+    stride = parameters.get("shared_cause_stride")
+    if stride is not None:
+        graph.add_node("Shared_Cause", description="A common external condition that affects several stages.")
+        for index in range(1, len(components), int(stride)):
+            graph.add_directed_edge("Shared_Cause", entry[index])
+    every = parameters.get("exogenous_every")
+    if every is not None:
+        for index in range(1, len(components)):
+            if index % int(every) == 0:
+                factor = f"Factor_{index}"
+                graph.add_node(factor, description=f"An independent external factor acting on component {index}.")
+                graph.add_directed_edge(factor, entry[index])
+    prob = parameters.get("cross_link_prob")
+    if prob is not None:
+        rng = random.Random(f"cross:{seed}")
+        cap = int(parameters.get("max_cross_parents", 1))
+        for index in range(2, len(components)):
+            sources = list(range(index - 1))
+            rng.shuffle(sources)
+            added = 0
+            for source in sources:
+                if added >= cap:
+                    break
+                if rng.random() < float(prob):
+                    graph.add_directed_edge(entry[source], entry[index])
+                    added += 1
+    if not graph.is_chain_graph():
+        raise RuntimeError("structure knobs produced a graph that is not a chain graph")
 
 
 def _require_int_parameter(parameters: dict[str, object], key: str, minimum: int) -> int:
@@ -740,6 +842,17 @@ def _resolve_supreme_court_scope_and_query_parameters(
         resolved["scope_profile"] = scope_profile
     if normalized_query_profile != "auto":
         resolved["query_profile"] = query_profile
+    # num_justices=k (3..9): a nested k-justice scope (the smoke slice first),
+    # a difficulty ladder between the smoke slice and the full court.
+    if "num_justices" in parameters:
+        k = parameters["num_justices"]
+        if isinstance(k, bool) or not isinstance(k, int):
+            raise ValueError("Parameter 'num_justices' must be an integer.")
+        if scope_profile != "full" or normalized_query_profile != "auto":
+            raise ValueError("Parameter 'num_justices' excludes scope_profile and query_profile.")
+        supreme_court.supreme_court_scope_codes(k)        # validates the range
+        if k != len(supreme_court.SUPREME_COURT_JUSTICES):
+            resolved["num_justices"] = k
     return resolved
 
 
@@ -789,6 +902,9 @@ def _build_supreme_court_judicial_power_instance_label(instance_parameters: dict
     name_parts: list[str] = []
     if _effective_supreme_court_scope_profile(instance_parameters) == "smoke":
         name_parts.append("scope_smoke")
+    scope = _resolve_supreme_court_scope_and_query_parameters(instance_parameters)
+    if "num_justices" in scope:
+        name_parts.append(f"j{scope['num_justices']}")
     if parameter_source != supreme_court.HITON_PARAMETER_SOURCE:
         name_parts.append(parameter_source)
     if variant == "credal":
@@ -818,6 +934,9 @@ def _build_supreme_court_judicial_power_queries(
 ) -> tuple[BenchmarkQuery, ...]:
     if _effective_supreme_court_query_profile(instance_parameters) == "smoke_vote_patterns":
         return _build_supreme_court_judicial_power_smoke_queries(instance_parameters)
+    scope = _resolve_supreme_court_scope_and_query_parameters(instance_parameters)
+    if "num_justices" in scope:
+        return _build_supreme_court_subset_queries(int(cast(int, scope["num_justices"])))
     unanimous_liberal = supreme_court.build_supreme_court_unanimous_formula(liberal=True)
     unanimous_conservative = supreme_court.build_supreme_court_unanimous_formula(liberal=False)
     exactly_five_liberal = supreme_court.build_supreme_court_exactly_k_formula(5)
@@ -875,6 +994,34 @@ def _build_supreme_court_judicial_power_queries(
             description="Probability of an exact 5-to-4 conservative majority when the case is not judicial power.",
         ),
     )
+
+
+def _build_supreme_court_subset_queries(num_justices: int) -> tuple[BenchmarkQuery, ...]:
+    """Vote-pattern queries over a k-justice scope (see num_justices)."""
+    codes = supreme_court.supreme_court_scope_codes(num_justices)
+    majority = num_justices // 2 + 1
+    issue_true = supreme_court.ISSUE_ATOM
+    issue_false = f"not {supreme_court.ISSUE_ATOM}"
+    patterns = (
+        ("unanimous_liberal",
+         supreme_court.build_supreme_court_unanimous_formula(liberal=True, justice_codes=codes)),
+        ("unanimous_conservative",
+         supreme_court.build_supreme_court_unanimous_formula(liberal=False, justice_codes=codes)),
+        (f"exactly_{majority}_liberal",
+         supreme_court.build_supreme_court_exactly_k_formula(majority, justice_codes=codes)),
+    )
+    queries = []
+    for name, target in patterns:
+        for evidence, tag, text in ((issue_true, "judicial_power", "is"),
+                                    (issue_false, "other_issues", "is not")):
+            queries.append(BenchmarkQuery(
+                label=f"{name}_given_{tag}",
+                target=target,
+                evidence=evidence,
+                description=(f"Probability of the vote pattern {name} when the case {text} "
+                             f"judicial power ({num_justices} justices)."),
+            ))
+    return tuple(queries)
 
 
 def _build_supreme_court_judicial_power_smoke_queries(
@@ -1113,6 +1260,9 @@ def _build_supreme_court_bundle(
     effective_justice_codes = justice_codes
     if effective_justice_codes is None and resolved_parameters.get("scope_profile") == "smoke":
         effective_justice_codes = supreme_court.SMOKE_TEST_JUSTICE_CODES
+    if effective_justice_codes is None and "num_justices" in resolved_parameters:
+        effective_justice_codes = supreme_court.supreme_court_scope_codes(
+            int(cast(int, resolved_parameters["num_justices"])))
     supreme_court.ensure_verified_supreme_court_source_snapshot(
         parameter_source=str(resolved_parameters["parameter_source"])
     )

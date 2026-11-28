@@ -23,7 +23,14 @@ class ChainGraphGenerator:
         undirected_density: float = 0.8,
         prefix: str = "X",
         name: str = "generated_chain_graph",
+        max_parent_components: int | None = None,
+        parent_window: int | None = None,
     ) -> ChainGraph:
+        """Random chain graph. ``max_parent_components`` caps the number of
+        parent components of a component and ``parent_window`` restricts them
+        to the ``parent_window`` preceding components. Both bound the width of
+        a junction tree as the graph grows; ``None`` keeps the original
+        behaviour (every earlier component is a candidate)."""
         if num_nodes < 2:
             raise ValueError("At least two nodes are required.")
         if min_component_size < 1 or max_component_size < min_component_size:
@@ -58,10 +65,13 @@ class ChainGraphGenerator:
                         graph.add_undirected_edge(left, right)
 
         for child_index in range(1, len(components)):
-            parent_candidates = list(range(child_index))
+            low = 0 if parent_window is None else max(0, child_index - parent_window)
+            parent_candidates = list(range(low, child_index))
             chosen = [index for index in parent_candidates if self._rng.random() <= component_edge_prob]
             if not chosen:
                 chosen = [self._rng.choice(parent_candidates)]
+            if max_parent_components is not None and len(chosen) > max_parent_components:
+                chosen = self._rng.sample(chosen, max_parent_components)
             for parent_index in chosen:
                 for parent_node in components[parent_index]:
                     for child_node in components[child_index]:

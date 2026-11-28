@@ -163,6 +163,16 @@ def resolve_supreme_court_justices(
     return tuple(sorted(selected, key=lambda justice: justice.y_index))
 
 
+def supreme_court_scope_codes(num_justices: int) -> tuple[str, ...]:
+    """The justice codes of a k-justice scope: the three smoke-slice justices
+    first, then the remaining ones in their data order (y_index), so that the
+    scopes are nested (3 = the smoke slice, 9 = the full court)."""
+    if not 3 <= num_justices <= len(SUPREME_COURT_JUSTICES):
+        raise ValueError(f"num_justices must be in [3, {len(SUPREME_COURT_JUSTICES)}].")
+    rest = [j.code for j in SUPREME_COURT_JUSTICES if j.code not in SMOKE_TEST_JUSTICE_CODES]
+    return tuple(list(SMOKE_TEST_JUSTICE_CODES) + rest)[:num_justices]
+
+
 def supreme_court_justice_atoms(justice_codes: Iterable[str] | None = None) -> tuple[str, ...]:
     return tuple(justice.atom for justice in resolve_supreme_court_justices(justice_codes))
 
@@ -1663,6 +1673,7 @@ __all__ = [
     "HITON_PARAMETER_SOURCE",
     "JUDICIAL_POWER_ISSUE_ID",
     "SMOKE_TEST_JUSTICE_CODES",
+    "supreme_court_scope_codes",
     "SUPREME_COURT_JUSTICES",
     "SupremeCourtJudicialPowerArtifacts",
     "XMRF_PARAMETER_SOURCE",

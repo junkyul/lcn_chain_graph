@@ -68,6 +68,8 @@ def _generate_command(args: argparse.Namespace) -> int:
         undirected_density=args.undirected_density,
         prefix=args.prefix,
         name=args.name,
+        max_parent_components=args.max_parent_components,
+        parent_window=args.parent_window,
     )
     model = chain_graph_to_lcn(
         graph,
@@ -321,6 +323,10 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--max-component-size", type=int, default=3)
     generate.add_argument("--component-edge-prob", type=float, default=0.45)
     generate.add_argument("--undirected-density", type=float, default=0.8)
+    generate.add_argument("--max-parent-components", type=int, default=None,
+                          help="cap on parent components per component (bounds the width)")
+    generate.add_argument("--parent-window", type=int, default=None,
+                          help="draw parents only from the last W components")
     generate.add_argument("--output-lcn")
     generate.add_argument("--output-graph-json")
     generate.add_argument("--output-skeleton-json")

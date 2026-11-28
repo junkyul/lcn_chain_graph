@@ -91,3 +91,21 @@ def test_decomposition_rejects_non_chain_graph_lcn() -> None:
 
     with pytest.raises(ValueError, match="not a chain graph"):
         LCNDecomposition.from_lcn(model)
+
+def test_tau_flag_is_written_and_parsed() -> None:
+    from lcn_chain_graph.lcn import LCNModel
+    text = (
+        "a: 0.1 <= P(X and Y) <= 0.3\n"
+        "b: 0.2 <= P(Z | X) <= 0.6\n"
+        "c: 0.1 <= P(U or V) <= 0.4 ; False\n"
+    )
+    model = LCNModel.from_text(text)
+    lines = [s.to_lcn_line() for s in model.sentences]
+    assert lines[0].endswith("; True")       # implicit multi-atom phi
+    assert not lines[1].endswith("True")     # single-atom phi: no flag
+    assert lines[2].endswith("; False")      # explicit False is kept
+    graph = model.derive_structure()
+    assert frozenset(("X", "Y")) in graph.undirected_edges
+    assert frozenset(("U", "V")) not in graph.undirected_edges
+    again = LCNModel.from_text("\n".join(lines) + "\n")
+    assert [s.to_lcn_line() for s in again.sentences] == lines
